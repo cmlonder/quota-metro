@@ -40,16 +40,16 @@ en: {
   foot: (a, b, c) => `${a} runs in this file: the project is known for ${b}, the model for ${c}.`, footBad: n => ` ${n} damaged lines were skipped.`,
   foot2: 'Only records on the computer where the reader ran are included; cloud sessions are not. Independent project, not affiliated with Anthropic or OpenAI.',
   ownHead: 'See your own line', ownLead: 'Your records are read on your computer. This page reads the small file in your browser and sends it nowhere.',
-  s1: 'Get the reader', s1t: 'One Python file without dependencies. Needs Python 3.9 or newer.', download: 'Download agent_metro.py', copyCode: 'Copy the code', saveAs: 'Copied. Save it as agent_metro.py.', saved: 'Saved.', notSaved: 'The download did not start. Copy the code instead.',
-  s2: 'Run it', s2t: 'It writes agent-metro.json to the folder you are in.', s2a: 'If you saved the reader somewhere else, change the path.', copy: 'Copy', copied: 'Copied', noCopy: 'Copying was refused. Select the text and copy it.',
+  s1: 'Get the reader', s1t: 'One Python file without dependencies. Needs Python 3.9 or newer.', download: 'Download quota_metro.py', copyCode: 'Copy the code', saveAs: 'Copied. Save it as quota_metro.py.', saved: 'Saved.', notSaved: 'The download did not start. Copy the code instead.',
+  s2: 'Run it', s2t: 'It writes quota-metro.json to the folder you are in.', s2a: 'If you saved the reader somewhere else, change the path.', copy: 'Copy', copied: 'Copied', noCopy: 'Copying was refused. Select the text and copy it.',
   optDays: 'Days to read', optHide: 'Hide project names', optSum: 'Include job names', optSumNote: 'Keys, tokens, e-mail addresses and home paths are removed, but look through the file before you share it.', windows_: 'Windows',
-  s3: 'Open the file here', dropT: 'Drop agent-metro.json here', dropS: 'or press to choose it', over: 'Drop it to see your line',
+  s3: 'Open the file here', dropT: 'Drop quota-metro.json here', dropS: 'or press to choose it', over: 'Drop it to see your line',
   errors: {
     big: ['This file is too large.', n => `It is ${n} MB; the page opens files up to 30 MB. Run the reader with fewer days.`],
-    raw: ['This looks like a raw session record.', () => 'The page does not read those. Run the reader first and open the agent-metro.json it writes.'],
+    raw: ['This looks like a raw session record.', () => 'The page does not read those. Run the reader first and open the quota-metro.json it writes.'],
     empty: ['This file is empty.', () => 'Run the reader again and open the new file.'],
     json: ['This file cannot be read.', () => 'It is not complete JSON. It may have been cut off; run the reader again.'],
-    other: ['This is not an agent-metro file.', () => 'Open the agent-metro.json that the reader wrote.'],
+    other: ['This is not an quota-metro file.', () => 'Open the quota-metro.json that the reader wrote.'],
     version: ['This file is from a newer reader.', v => `It uses format version ${v} and this page knows version 1. Open the newest page.`],
     damaged: ['This file is damaged.', w => `The problem is at ${w}. Run the reader again.`],
     many: ['This file has too many runs.', n => `It has ${n}; the page shows up to 60,000. Run the reader with fewer days.`],
@@ -88,16 +88,16 @@ tr: {
   foot: (a, b, c) => `Dosyadaki ${a} çalışmanın ${b} tanesinde proje, ${c} tanesinde model biliniyor.`, footBad: n => ` Bozuk ${n} satır atlandı.`,
   foot2: 'Yalnız okuyucunun çalıştığı bilgisayardaki kayıtlar görünür, buluttaki oturumlar görünmez. Bağımsız bir projedir; Anthropic ya da OpenAI ile bağlantısı yoktur.',
   ownHead: 'Kendi hattını gör', ownLead: 'Kayıtların kendi bilgisayarında okunur. Bu sayfa küçük dosyayı tarayıcında açar, hiçbir yere göndermez.',
-  s1: 'Okuyucuyu al', s1t: 'Ek paket istemeyen tek bir Python dosyası. Python 3.9 ya da daha yenisi gerekir.', download: 'agent_metro.py dosyasını indir', copyCode: 'Kodu kopyala', saveAs: 'Kopyalandı. agent_metro.py adıyla kaydet.', saved: 'Kaydedildi.', notSaved: 'İndirme başlamadı. Bunun yerine kodu kopyala.',
-  s2: 'Çalıştır', s2t: 'Bulunduğun klasöre agent-metro.json dosyasını yazar.', s2a: 'Okuyucuyu başka yere kaydettiysen yolu değiştir.', copy: 'Kopyala', copied: 'Kopyalandı', noCopy: 'Kopyalanamadı. Metni seçip kendin kopyala.',
+  s1: 'Okuyucuyu al', s1t: 'Ek paket istemeyen tek bir Python dosyası. Python 3.9 ya da daha yenisi gerekir.', download: 'quota_metro.py dosyasını indir', copyCode: 'Kodu kopyala', saveAs: 'Kopyalandı. quota_metro.py adıyla kaydet.', saved: 'Kaydedildi.', notSaved: 'İndirme başlamadı. Bunun yerine kodu kopyala.',
+  s2: 'Çalıştır', s2t: 'Bulunduğun klasöre quota-metro.json dosyasını yazar.', s2a: 'Okuyucuyu başka yere kaydettiysen yolu değiştir.', copy: 'Kopyala', copied: 'Kopyalandı', noCopy: 'Kopyalanamadı. Metni seçip kendin kopyala.',
   optDays: 'Okunacak gün', optHide: 'Proje adlarını gizle', optSum: 'İş adlarını ekle', optSumNote: 'Anahtarlar, token\'lar, e-posta adresleri ve ana klasör yolları silinir. Yine de dosyayı paylaşmadan önce gözden geçir.', windows_: 'Windows',
-  s3: 'Dosyayı burada aç', dropT: 'agent-metro.json dosyasını buraya sürükle', dropS: 'ya da seçmek için bas', over: 'Hattını görmek için bırak',
+  s3: 'Dosyayı burada aç', dropT: 'quota-metro.json dosyasını buraya sürükle', dropS: 'ya da seçmek için bas', over: 'Hattını görmek için bırak',
   errors: {
     big: ['Dosya çok büyük.', n => `Dosya ${n} MB, sayfa en fazla 30 MB açıyor. Okuyucuyu daha az günle çalıştır.`],
-    raw: ['Bu, ham bir oturum kaydına benziyor.', () => 'Sayfa ham kayıtları okumaz. Önce okuyucuyu çalıştır, sonra yazdığı agent-metro.json dosyasını aç.'],
+    raw: ['Bu, ham bir oturum kaydına benziyor.', () => 'Sayfa ham kayıtları okumaz. Önce okuyucuyu çalıştır, sonra yazdığı quota-metro.json dosyasını aç.'],
     empty: ['Dosya boş.', () => 'Okuyucuyu yeniden çalıştırıp yeni dosyayı aç.'],
     json: ['Dosya okunamadı.', () => 'İçindeki JSON eksik, yarıda kesilmiş olabilir. Okuyucuyu yeniden çalıştır.'],
-    other: ['Bu bir agent-metro dosyası değil.', () => 'Okuyucunun yazdığı agent-metro.json dosyasını aç.'],
+    other: ['Bu bir quota-metro dosyası değil.', () => 'Okuyucunun yazdığı quota-metro.json dosyasını aç.'],
     version: ['Dosyayı daha yeni bir okuyucu yazmış.', v => `Dosyanın biçimi ${v}. sürüm, bu sayfa yalnız 1. sürümü tanıyor. Sayfanın en yenisini aç.`],
     damaged: ['Dosya bozuk.', w => `Sorun şurada: ${w}. Okuyucuyu yeniden çalıştır.`],
     many: ['Dosyada çok fazla çalışma var.', n => `Dosyada ${n} çalışma var, sayfa en fazla 60.000 gösteriyor. Okuyucuyu daha az günle çalıştır.`],
@@ -125,7 +125,7 @@ function parse(textIn) {
 function check(raw) {
   const obj = v => v && typeof v == 'object' && !Array.isArray(v);
   const bad = where => { throw new Bad('damaged', where); };
-  if (!obj(raw) || raw.format !== 'agent-metro') throw new Bad('other');
+  if (!obj(raw) || raw.format !== 'quota-metro') throw new Bad('other');
   if (!Number.isInteger(raw.version) || raw.version < 1) bad('version');
   if (raw.version > 1) throw new Bad('version', raw.version);
   const list = k => Array.isArray(raw[k]) ? raw[k] : bad(k);
@@ -177,7 +177,7 @@ function localSample() {
 
 /* ---------- state ---------- */
 let lang = 'en', W = WORDS.en, D, own = false, page = 'project', project = 0, day = 0, week = 0, shown = 40, picked = [], cache = new Map(), DAYS = [], ORDER = [], byRun = new Map();
-try { if (localStorage.getItem('agent-metro-lang') === 'tr') lang = 'tr'; } catch {}
+try { if (localStorage.getItem('quota-metro-lang') === 'tr') lang = 'tr'; } catch {}
 
 const loc = () => lang == 'tr' ? 'tr-TR' : 'en-GB';
 const fmt = (o, t) => new Intl.DateTimeFormat(loc(), o).format(t);
@@ -403,7 +403,7 @@ const go = x => { page = x; if (location.hash.slice(1) != x) try { history.repla
 
 /* ---------- own data ---------- */
 let saver = null, opt = {days: 8, hide: false, sum: false, win: /Win/.test(navigator.platform || '')};
-const command = () => (opt.win ? 'py "$HOME\\Downloads\\agent_metro.py"' : 'python3 ~/Downloads/agent_metro.py') + (opt.days != 8 ? ` --days ${opt.days}` : '') + (opt.hide ? ' --hide-projects' : '') + (opt.sum ? ' --summaries' : '');
+const command = () => (opt.win ? 'py "$HOME\\Downloads\\quota_metro.py"' : 'python3 ~/Downloads/quota_metro.py') + (opt.days != 8 ? ` --days ${opt.days}` : '') + (opt.hide ? ' --hide-projects' : '') + (opt.sum ? ' --summaries' : '');
 function dialog(error) {
   $('dx').setAttribute('aria-label', W.close); $('dlg').setAttribute('aria-label', W.ownHead);
   $('dlgb').innerHTML = `<h2>${W.ownHead}</h2><p>${W.ownLead}</p>${error ? `<div class="err" role="alert"><b>${esc(error[0])}</b>${esc(error[1])}</div>` : ''}
@@ -432,11 +432,11 @@ document.addEventListener('click', v => {
   const b = v.target.closest('button'); if (v.target.id == 'veil' || b && b.classList.contains('shut')) return document.body.classList.remove('open'); if (!b || b.disabled) return;
   const d = b.dataset;
   switch (b.id) {
-    case 'en': case 'tr': lang = b.id; try { localStorage.setItem('agent-metro-lang', lang); } catch {} return render();
+    case 'en': case 'tr': lang = b.id; try { localStorage.setItem('quota-metro-lang', lang); } catch {} return render();
     case 'own': return dialog(); case 'dx': return $('dlg').close();
     case 'back': load(check(localSample()), false); return go('project');
     case 'wb': week++; return render(); case 'wf': week--; return render(); case 'more': shown += 40; return VIEWS.jobs();
-    case 'dl': saver.save({filename: 'agent_metro.py', data: READER}).then(() => $('m1').textContent = W.saved, () => $('m1').textContent = W.notSaved); return;
+    case 'dl': saver.save({filename: 'quota_metro.py', data: READER}).then(() => $('m1').textContent = W.saved, () => $('m1').textContent = W.notSaved); return;
     case 'cc': return copy(READER, 'm1', W.saveAs); case 'cp': return copy(command(), 'm2', W.copied);
   }
   if (d.e) { if (d.e == 'project' || d.e == 'day') { if (!D.has.has(d.e == 'day' ? day : project + '|' + day)) day = DAYS.find(t => D.has.has(d.e == 'day' ? t : project + '|' + t)) ?? DAYS[0]; } return go(d.e); }

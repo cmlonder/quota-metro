@@ -1,6 +1,6 @@
-# Agent Metro
+# Quota Metro
 
-*Working name.* See your Claude Code and Codex history as a metro line: which project ran on which model, where a
+See your Claude Code and Codex history as a metro line: which project ran on which model, where a
 usage limit stopped the line, and which tool took over.
 
 ![The project screen with invented sample data: Claude Code reaches its limit at 13:34 and Codex takes over](docs/project.png)
@@ -13,10 +13,10 @@ when the limit ran out?**
 You need Python 3.9 or newer. There is nothing to install.
 
 ```bash
-python3 agent_metro.py
+python3 quota_metro.py
 ```
 
-This writes `agent-metro.json` to the current folder. Open `dist/index.html` in a browser, press **See your own** and
+This writes `quota-metro.json` to the current folder. Open `dist/index.html` in a browser, press **See your own** and
 drop the file on the page. (`python3 build.py` makes `dist/index.html`.)
 
 | Option | What it does |
@@ -64,7 +64,7 @@ python3 build.py                        # rebuild dist/
 node tests/browser.mjs                  # optional, needs playwright-core and Chrome
 ```
 
-To add a source, write one `Source` class in `agent_metro.py` and add it to `SOURCES`. The page needs no change.
+To add a source, write one `Source` class in `quota_metro.py` and add it to `SOURCES`. The page needs no change.
 All test records are invented. Do not add real ones.
 
 ## Credits and license

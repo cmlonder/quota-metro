@@ -8,7 +8,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-import agent_metro as metro
+import quota_metro as metro
 
 
 BASE = datetime(2026, 3, 10, tzinfo=timezone.utc).timestamp()
@@ -462,9 +462,9 @@ cd /imaginary/paper-pier && env COLOR=blue codex -m sail exec 'real'; claude --p
             self.assertEqual(metro.main(args), 1)
             self.assertEqual(output.read_bytes(), untouched)
             self.assertIn("Refusing to overwrite", stderr.getvalue())
-            output.write_text('{"format":"agent-metro","version":1}', encoding="utf-8")
+            output.write_text('{"format":"quota-metro","version":1}', encoding="utf-8")
             self.assertEqual(metro.main(args), 0)
-            self.assertEqual(json.loads(output.read_text(encoding="utf-8"))["format"], "agent-metro")
+            self.assertEqual(json.loads(output.read_text(encoding="utf-8"))["format"], "quota-metro")
             self.assertIn("Nothing was sent anywhere.", stdout.getvalue())
             self.assertIn(str(output), stdout.getvalue())
 
@@ -478,7 +478,7 @@ cd /imaginary/paper-pier && env COLOR=blue codex -m sail exec 'real'; claude --p
             with self.assertRaises(OSError):
                 metro.write_output(output, data)
         self.assertEqual(output.read_bytes(), original)
-        self.assertEqual(list(self.home.glob(".agent-metro-*.tmp")), [])
+        self.assertEqual(list(self.home.glob(".quota-metro-*.tmp")), [])
 
     def test_format_fields_references_and_order(self):
         self.cfile("boats", claude(1), limit(2))
@@ -492,7 +492,7 @@ cd /imaginary/paper-pier && env COLOR=blue codex -m sail exec 'real'; claude --p
             "coverage": "source files runs projectKnown modelKnown endKnown badLines found",
         }
         self.assertEqual(set(data), {"format", "version", "generated", "from", "to", *fields})
-        self.assertEqual((data["format"], data["version"]), ("agent-metro", 1))
+        self.assertEqual((data["format"], data["version"]), ("quota-metro", 1))
         for group, names in fields.items():
             rows = data[group] if isinstance(data[group], list) else [data[group]]
             self.assertTrue(rows, group)

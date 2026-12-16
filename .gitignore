@@ -2,6 +2,6 @@ __pycache__/
 *.pyc
 .agent/
 .DS_Store
-agent-metro*.json
+quota-metro*.json
 !page/sample.json
 dist/artifact/

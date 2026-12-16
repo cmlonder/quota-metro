@@ -1,6 +1,6 @@
 # File format, version 1
 
-The reader writes one UTF-8 JSON object. The page accepts a file only when `format` is `"agent-metro"` and
+The reader writes one UTF-8 JSON object. The page accepts a file only when `format` is `"quota-metro"` and
 `version` is `1`. A change that would break an existing page raises `version`; new optional fields do not.
 Readers of the file must ignore fields they do not know.
 
@@ -8,7 +8,7 @@ All times are UTC, ISO 8601, ending in `Z`. `null` always means "the records do 
 
 ```json
 {
-  "format": "agent-metro",
+  "format": "quota-metro",
   "version": 1,
   "generated": "2026-03-12T18:00:00Z",
   "from": "2026-03-04T18:00:00Z",

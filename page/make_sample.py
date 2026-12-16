@@ -84,7 +84,7 @@ for row in switches:
     row["run"] = ids[row["run"]]
     row["limit"] = None if row["limit"] is None else order.index(row["limit"])
 data = {
-    "format": "agent-metro", "version": 1, "generated": z(0, "18:00"), "from": z(7, "18:00"), "to": z(0, "18:00"),
+    "format": "quota-metro", "version": 1, "generated": z(0, "18:00"), "from": z(7, "18:00"), "to": z(0, "18:00"),
     "options": {"days": 7, "projectNames": True, "summaries": True},
     "sources": [{"id": "claude-code", "name": "Claude Code"}, {"id": "codex", "name": "Codex"}],
     "projects": [{"id": f"p{n}", "name": name} for n, name in enumerate(PROJECTS, 1)],

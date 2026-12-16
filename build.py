@@ -33,7 +33,7 @@ for mark, value in {
     "/*FONT*/": font("latin-ext", "U+0100-02BA,U+1E00-1E9F,U+20A0-20C0") + font(
         "latin", "U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212"),
     "/*STYLE*/": text("page/style.css"),
-    "/*DATA*/": f"const SAMPLE={js(json.loads(text('page/sample.json')))},SAMPLE_TR={js(json.loads(text('page/sample-tr.json')))},READER={js(text('agent_metro.py'))};",
+    "/*DATA*/": f"const SAMPLE={js(json.loads(text('page/sample.json')))},SAMPLE_TR={js(json.loads(text('page/sample-tr.json')))},READER={js(text('quota_metro.py'))};",
     "/*SCRIPT*/": text("page/app.js"),
 }.items():
     page = page.replace(mark, value)

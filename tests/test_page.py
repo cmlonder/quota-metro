@@ -15,7 +15,7 @@ class PageTest(unittest.TestCase):
         runs = {r["id"]: r for r in data["runs"]}
         projects = {p["id"] for p in data["projects"]}
         sources = {s["id"] for s in data["sources"]}
-        self.assertEqual((data["format"], data["version"]), ("agent-metro", 1))
+        self.assertEqual((data["format"], data["version"]), ("quota-metro", 1))
         self.assertEqual(len(runs), len(data["runs"]))
         for row in data["runs"]:
             self.assertIn(row["project"], projects)
@@ -37,7 +37,7 @@ class PageTest(unittest.TestCase):
         subprocess.run([sys.executable, str(ROOT / "build.py")], check=True, stdout=subprocess.DEVNULL)
         page = (ROOT / "dist/index.html").read_text(encoding="utf-8")
         self.assertIn("default-src 'none'", page)
-        link = 'href="https://github.com/cmlonder/agent-metro"'
+        link = 'href="https://github.com/cmlonder/quota-metro"'
         self.assertEqual(page.count(link), 1)
         page = page.replace(link, "")
         self.assertNotRegex(page, r"""(?:src|href)=["']?(?:https?:)?//""")

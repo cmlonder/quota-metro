@@ -1,4 +1,4 @@
-"""Build an Agent Metro file from local Claude Code and Codex session records."""
+"""Build an Quota Metro file from local Claude Code and Codex session records."""
 
 import argparse
 from bisect import bisect_left, bisect_right
@@ -1311,7 +1311,7 @@ def collect(home, now, days=8, hide_projects=False, summaries=False, env=None):
                          "endKnown": sum(run.end is not None for run in selected),
                          "badLines": checked.bad, "found": checked.found})
     return {
-        "format": "agent-metro", "version": VERSION, "generated": iso(now),
+        "format": "quota-metro", "version": VERSION, "generated": iso(now),
         "from": iso(first), "to": iso(now),
         "options": {"days": days, "projectNames": not hide_projects, "summaries": summaries},
         "sources": [{"id": source.id, "name": source.name} for source in SOURCES],
@@ -1343,16 +1343,16 @@ def output_identity(path):
         try:
             with path.open(encoding="utf-8") as file:
                 existing = mapping(json.load(file))
-            if existing.get("format") == "agent-metro" and type(existing.get("version")) is int:
+            if existing.get("format") == "quota-metro" and type(existing.get("version")) is int:
                 return info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns
         except (ValueError, RecursionError):
             pass
-    raise ValueError(f"Refusing to overwrite {path}. The existing file is not an Agent Metro file.")
+    raise ValueError(f"Refusing to overwrite {path}. The existing file is not an Quota Metro file.")
 
 
 def write_output(path, data):
     identity = output_identity(path)
-    with tempfile.NamedTemporaryFile(dir=path.parent, prefix=".agent-metro-", suffix=".tmp",
+    with tempfile.NamedTemporaryFile(dir=path.parent, prefix=".quota-metro-", suffix=".tmp",
                                      mode="w", encoding="utf-8", newline="\n", delete=False) as file:
         temporary = Path(file.name)
     try:
@@ -1389,8 +1389,8 @@ def main(argv=None):
     parser.add_argument("--days", type=positive_days, default=8)
     parser.add_argument("--hide-projects", action="store_true")
     parser.add_argument("--summaries", action="store_true")
-    parser.add_argument("--output", type=Path, default=Path("agent-metro.json"))
-    parser.add_argument("--version", action="version", version=f"agent-metro {VERSION}")
+    parser.add_argument("--output", type=Path, default=Path("quota-metro.json"))
+    parser.add_argument("--version", action="version", version=f"quota-metro {VERSION}")
     args = parser.parse_args(argv)
     now = time.time()
     if args.days * 86400 > int(now) + 62135596800:
