@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.agent/
+.DS_Store
+agent-metro*.json
+!page/sample.json
+dist/artifact/

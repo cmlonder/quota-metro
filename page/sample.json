@@ -1,0 +1,642 @@
+{
+ "format": "agent-metro",
+ "version": 1,
+ "generated": "2026-03-12T18:00:00Z",
+ "from": "2026-03-05T18:00:00Z",
+ "to": "2026-03-12T18:00:00Z",
+ "options": {
+  "days": 7,
+  "projectNames": true,
+  "summaries": true
+ },
+ "sources": [
+  {
+   "id": "claude-code",
+   "name": "Claude Code"
+  },
+  {
+   "id": "codex",
+   "name": "Codex"
+  }
+ ],
+ "projects": [
+  {
+   "id": "p1",
+   "name": "paper-boats"
+  },
+  {
+   "id": "p2",
+   "name": "tidepool"
+  },
+  {
+   "id": "p3",
+   "name": "lantern-cms"
+  },
+  {
+   "id": "p4",
+   "name": "moss-radio"
+  }
+ ],
+ "runs": [
+  {
+   "project": "p1",
+   "source": "claude-code",
+   "model": "claude-opus-5-5",
+   "start": "2026-03-06T10:20:00Z",
+   "end": "2026-03-06T11:45:00Z",
+   "kind": "main",
+   "caller": null,
+   "headless": false,
+   "tokens": 164000,
+   "tools": 64,
+   "commands": {
+    "package": 5,
+    "files": 21,
+    "git": 6
+   },
+   "outcome": null,
+   "summary": "Set up the project",
+   "id": "r1"
+  },
+  {
+   "project": "p2",
+   "source": "claude-code",
+   "model": "claude-sonnet-5-5",
+   "start": "2026-03-06T16:00:00Z",
+   "end": "2026-03-06T17:10:00Z",
+   "kind": "main",
+   "caller": null,
+   "headless": false,
+   "tokens": 151000,
+   "tools": 40,
+   "commands": {
+    "files": 17,
+    "build": 3
+   },
+   "outcome": null,
+   "summary": "Colour the depth map",
+   "id": "r2"
+  },
+  {
+   "project": "p3",
+   "source": "codex",
+   "model": "gpt-6.2-sol",
+   "start": "2026-03-07T09:40:00Z",
+   "end": "2026-03-07T11:30:00Z",
+   "kind": "main",
+   "caller": null,
+   "headless": false,
+   "tokens": 205000,
+   "tools": 78,
+   "commands": {
+    "files": 26,
+    "test": 8,
+    "git": 5
+   },
+   "outcome": "done",
+   "summary": "Fix broken redirects",
+   "id": "r3"
+  },
+  {
+   "project": "p4",
+   "source": "claude-code",
+   "model": "claude-opus-5-5",
+   "start": "2026-03-07T14:00:00Z",
+   "end": "2026-03-07T15:20:00Z",
+   "kind": "main",
+   "caller": null,
+   "headless": false,
+   "tokens": 231000,
+   "tools": 36,
+   "commands": {
+    "files": 18
+   },
+   "outcome": null,
+   "summary": "Design the favourites list",
+   "id": "r4"
+  },
+  {
+   "project": "p4",
+   "source": "claude-code",
+   "model": "claude-sonnet-5-5",
+   "start": "2026-03-07T15:26:00Z",
+   "end": "2026-03-07T16:30:00Z",
+   "kind": "main",
+   "caller": null,
+   "headless": false,
+   "tokens": 176000,
+   "tools": 70,
+   "commands": {
+    "files": 24,
+    "test": 7,
+    "git": 4
+   },
+   "outcome": null,
+   "summary": "Build the favourites list",
+   "id": "r5"
+  },
+  {
+   "project": "p2",
+   "source": "claude-code",
+   "model": "claude-sonnet-5-5",
+   "start": "2026-03-08T11:10:00Z",
+   "end": "2026-03-08T12:00:00Z",
+   "kind": "main",
+   "caller": null,
+   "headless": false,
+   "tokens": 142000,
+   "tools": 44,
+   "commands": {
+    "script": 7,
+    "files": 15
+   },
+   "outcome": null,
+   "summary": "Harbour list import",
+   "id": "r6"
+  },
+  {
+   "project": "p1",
+   "source": "claude-code",
+   "model": "claude-opus-5-5",
+   "start": "2026-03-09T10:00:00Z",
+   "end": "2026-03-09T12:10:00Z",
+   "kind": "main",
+   "caller": null,
+   "headless": false,
+   "tokens": 295000,
+   "tools": 66,
+   "commands": {
+    "web": 14,
+    "files": 19
+   },
+   "outcome": null,
+   "summary": "Choose the drawing library",
+   "id": "r7"
+  },
+  {
+   "project": "p1",
+   "source": "claude-code",
+   "model": "claude-sonnet-5-5",
+   "start": "2026-03-09T10:40:00Z",
+   "end": "2026-03-09T11:05:00Z",
+   "kind": "subagent",
+   "caller": "r7",
+   "headless": false,
+   "tokens": 88000,
+   "tools": 22,
+   "commands": {
+    "web": 11
+   },
+   "outcome": null,
+   "summary": "Compare three drawing libraries",
+   "id": "r8"
+  },
+  {
+   "project": "p4",
+   "source": "codex",
+   "model": "gpt-6.2-sol",
+   "start": "2026-03-09T13:20:00Z",
+   "end": "2026-03-09T15:05:00Z",
+   "kind": "main",
+   "caller": null,
+   "headless": false,
+   "tokens": 244000,
+   "tools": 86,
+   "commands": {
+    "files": 30,
+    "build": 8,
+    "test": 5
+   },
+   "outcome": "done",
+   "summary": "Background playback",
+   "id": "r9"
+  },
+  {
+   "project": "p3",
+   "source": "codex",
+   "model": "gpt-6.2-sol",
+   "start": "2026-03-10T09:15:00Z",
+   "end": "2026-03-10T12:20:00Z",
+   "kind": "main",
+   "caller": null,
+   "headless": false,
+   "tokens": 733000,
+   "tools": 178,
+   "commands": {
+    "files": 61,
+    "build": 11,
+    "test": 9,
+    "git": 8
+   },
+   "outcome": "limit",
+   "summary": "Move pages to the new editor",
+   "id": "r10"
+  },
+  {
+   "project": "p3",
+   "source": "claude-code",
+   "model": "claude-sonnet-5-5",
+   "start": "2026-03-10T12:37:00Z",
+   "end": "2026-03-10T14:55:00Z",
+   "kind": "main",
+   "caller": null,
+   "headless": false,
+   "tokens": 398000,
+   "tools": 126,
+   "commands": {
+    "files": 47,
+    "test": 10,
+    "git": 6
+   },
+   "outcome": null,
+   "summary": "Carry on with the editor move",
+   "id": "r11"
+  },
+  {
+   "project": "p2",
+   "source": "claude-code",
+   "model": "claude-sonnet-5-5",
+   "start": "2026-03-10T15:30:00Z",
+   "end": "2026-03-10T16:45:00Z",
+   "kind": "main",
+   "caller": null,
+   "headless": false,
+   "tokens": 187000,
+   "tools": 52,
+   "commands": {
+    "files": 22,
+    "git": 4
+   },
+   "outcome": null,
+   "summary": "Moon phase widget",
+   "id": "r12"
+  },
+  {
+   "project": "p4",
+   "source": "claude-code",
+   "model": "claude-sonnet-5-5",
+   "start": "2026-03-11T09:30:00Z",
+   "end": "2026-03-11T11:15:00Z",
+   "kind": "main",
+   "caller": null,
+   "headless": false,
+   "tokens": 264000,
+   "tools": 92,
+   "commands": {
+    "files": 27,
+    "test": 14,
+    "git": 5
+   },
+   "outcome": null,
+   "summary": "Station search with typo tolerance",
+   "id": "r13"
+  },
+  {
+   "project": "p4",
+   "source": "codex",
+   "model": "gpt-6.1-terra",
+   "start": "2026-03-11T10:10:00Z",
+   "end": "2026-03-11T10:34:00Z",
+   "kind": "called",
+   "caller": "r13",
+   "headless": true,
+   "tokens": 61000,
+   "tools": 28,
+   "commands": {
+    "files": 12,
+    "git": 2
+   },
+   "outcome": "done",
+   "summary": "Review the search ranking change",
+   "id": "r14"
+  },
+  {
+   "project": "p4",
+   "source": "codex",
+   "model": "gpt-6.1-terra",
+   "start": "2026-03-11T10:41:00Z",
+   "end": "2026-03-11T10:58:00Z",
+   "kind": "called",
+   "caller": "r13",
+   "headless": true,
+   "tokens": 44000,
+   "tools": 24,
+   "commands": {
+    "files": 9,
+    "test": 3
+   },
+   "outcome": "done",
+   "summary": "Check the ranking fix again",
+   "id": "r15"
+  },
+  {
+   "project": "p1",
+   "source": "claude-code",
+   "model": "claude-opus-5-5",
+   "start": "2026-03-11T13:02:00Z",
+   "end": "2026-03-11T14:26:00Z",
+   "kind": "main",
+   "caller": null,
+   "headless": false,
+   "tokens": 506000,
+   "tools": 68,
+   "commands": {
+    "files": 29,
+    "git": 5
+   },
+   "outcome": "limit",
+   "summary": "Sketch the boat catalogue",
+   "id": "r16"
+  },
+  {
+   "project": "p1",
+   "source": "claude-code",
+   "model": "claude-opus-5-5",
+   "start": "2026-03-11T17:04:00Z",
+   "end": "2026-03-11T18:40:00Z",
+   "kind": "main",
+   "caller": null,
+   "headless": false,
+   "tokens": 377000,
+   "tools": 92,
+   "commands": {
+    "files": 33,
+    "build": 6,
+    "git": 7
+   },
+   "outcome": null,
+   "summary": "Catalogue page, first version",
+   "id": "r17"
+  },
+  {
+   "project": "p1",
+   "source": "claude-code",
+   "model": "claude-opus-5-5",
+   "start": "2026-03-12T09:12:00Z",
+   "end": "2026-03-12T10:47:00Z",
+   "kind": "main",
+   "caller": null,
+   "headless": false,
+   "tokens": 412000,
+   "tools": 82,
+   "commands": {
+    "files": 31,
+    "git": 6,
+    "test": 4
+   },
+   "outcome": null,
+   "summary": "Plan the folding animation and split it into steps",
+   "id": "r18"
+  },
+  {
+   "project": "p1",
+   "source": "codex",
+   "model": "gpt-6.2-sol",
+   "start": "2026-03-12T09:58:00Z",
+   "end": "2026-03-12T10:21:00Z",
+   "kind": "called",
+   "caller": "r18",
+   "headless": true,
+   "tokens": 96000,
+   "tools": 50,
+   "commands": {
+    "test": 11,
+    "files": 14
+   },
+   "outcome": "done",
+   "summary": "Write tests for the crease solver",
+   "id": "r19"
+  },
+  {
+   "project": "p2",
+   "source": "claude-code",
+   "model": "claude-sonnet-5-5",
+   "start": "2026-03-12T10:05:00Z",
+   "end": "2026-03-12T11:02:00Z",
+   "kind": "main",
+   "caller": null,
+   "headless": false,
+   "tokens": 158000,
+   "tools": 58,
+   "commands": {
+    "files": 20,
+    "test": 5,
+    "git": 4
+   },
+   "outcome": null,
+   "summary": "Fix the tide table on small screens",
+   "id": "r20"
+  },
+  {
+   "project": "p1",
+   "source": "claude-code",
+   "model": "claude-opus-5-5",
+   "start": "2026-03-12T11:20:00Z",
+   "end": "2026-03-12T13:34:00Z",
+   "kind": "main",
+   "caller": null,
+   "headless": false,
+   "tokens": 688000,
+   "tools": 166,
+   "commands": {
+    "files": 52,
+    "test": 17,
+    "git": 9,
+    "build": 5
+   },
+   "outcome": "limit",
+   "summary": "Build the crease solver and wire it to the canvas",
+   "id": "r21"
+  },
+  {
+   "project": "p1",
+   "source": "claude-code",
+   "model": "claude-sonnet-5-5",
+   "start": "2026-03-12T12:05:00Z",
+   "end": "2026-03-12T12:31:00Z",
+   "kind": "subagent",
+   "caller": "r21",
+   "headless": false,
+   "tokens": 74000,
+   "tools": 18,
+   "commands": {
+    "web": 6,
+    "files": 3
+   },
+   "outcome": null,
+   "summary": "Look up how paper thickness changes a fold",
+   "id": "r22"
+  },
+  {
+   "project": "p1",
+   "source": "codex",
+   "model": "gpt-6.2-sol",
+   "start": "2026-03-12T13:41:00Z",
+   "end": "2026-03-12T15:52:00Z",
+   "kind": "main",
+   "caller": null,
+   "headless": false,
+   "tokens": 301000,
+   "tools": 124,
+   "commands": {
+    "files": 38,
+    "test": 12,
+    "build": 7,
+    "git": 5
+   },
+   "outcome": "done",
+   "summary": "Finish the canvas wiring from the handover note",
+   "id": "r23"
+  },
+  {
+   "project": "p3",
+   "source": "codex",
+   "model": "gpt-6.2-sol",
+   "start": "2026-03-12T14:20:00Z",
+   "end": "2026-03-12T15:10:00Z",
+   "kind": "main",
+   "caller": null,
+   "headless": false,
+   "tokens": 119000,
+   "tools": 46,
+   "commands": {
+    "files": 16,
+    "build": 4,
+    "git": 3
+   },
+   "outcome": "done",
+   "summary": "Update the image upload form",
+   "id": "r24"
+  },
+  {
+   "project": "p1",
+   "source": "claude-code",
+   "model": "claude-opus-5-5",
+   "start": "2026-03-12T16:08:00Z",
+   "end": "2026-03-12T17:25:00Z",
+   "kind": "main",
+   "caller": null,
+   "headless": false,
+   "tokens": 233000,
+   "tools": 72,
+   "commands": {
+    "git": 12,
+    "test": 6,
+    "files": 18
+   },
+   "outcome": null,
+   "summary": "Review the canvas change and merge it",
+   "id": "r25"
+  }
+ ],
+ "limits": [
+  {
+   "source": "codex",
+   "project": "p3",
+   "at": "2026-03-10T12:20:00Z",
+   "window": "weekly",
+   "resets": "2026-03-13T08:00:00Z",
+   "run": "r10"
+  },
+  {
+   "source": "claude-code",
+   "project": "p1",
+   "at": "2026-03-11T14:26:00Z",
+   "window": "5h",
+   "resets": "2026-03-11T17:00:00Z",
+   "run": "r16"
+  },
+  {
+   "source": "claude-code",
+   "project": "p1",
+   "at": "2026-03-12T13:34:00Z",
+   "window": "5h",
+   "resets": "2026-03-12T16:00:00Z",
+   "run": "r21"
+  }
+ ],
+ "switches": [
+  {
+   "project": "p4",
+   "at": "2026-03-07T15:26:00Z",
+   "from": {
+    "source": "claude-code",
+    "model": "claude-opus-5-5"
+   },
+   "to": {
+    "source": "claude-code",
+    "model": "claude-sonnet-5-5"
+   },
+   "reason": "unknown",
+   "limit": null,
+   "run": "r5"
+  },
+  {
+   "project": "p3",
+   "at": "2026-03-10T12:37:00Z",
+   "from": {
+    "source": "codex",
+    "model": "gpt-6.2-sol"
+   },
+   "to": {
+    "source": "claude-code",
+    "model": "claude-sonnet-5-5"
+   },
+   "reason": "limit",
+   "limit": 0,
+   "run": "r11"
+  },
+  {
+   "project": "p1",
+   "at": "2026-03-12T13:41:00Z",
+   "from": {
+    "source": "claude-code",
+    "model": "claude-opus-5-5"
+   },
+   "to": {
+    "source": "codex",
+    "model": "gpt-6.2-sol"
+   },
+   "reason": "limit",
+   "limit": 2,
+   "run": "r23"
+  },
+  {
+   "project": "p1",
+   "at": "2026-03-12T16:08:00Z",
+   "from": {
+    "source": "codex",
+    "model": "gpt-6.2-sol"
+   },
+   "to": {
+    "source": "claude-code",
+    "model": "claude-opus-5-5"
+   },
+   "reason": "unknown",
+   "limit": null,
+   "run": "r25"
+  }
+ ],
+ "coverage": [
+  {
+   "source": "claude-code",
+   "found": true,
+   "files": 17,
+   "runs": 17,
+   "projectKnown": 17,
+   "modelKnown": 17,
+   "endKnown": 17,
+   "badLines": 0
+  },
+  {
+   "source": "codex",
+   "found": true,
+   "files": 8,
+   "runs": 8,
+   "projectKnown": 8,
+   "modelKnown": 8,
+   "endKnown": 8,
+   "badLines": 0
+  }
+ ]
+}
