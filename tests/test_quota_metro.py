@@ -48,7 +48,8 @@ def event(minute, kind, **payload):
 
 class ReaderTest(unittest.TestCase):
     def setUp(self):
-        temporary = tempfile.TemporaryDirectory()
+        # On Windows the temporary folder lies under AppData, which the reader rightly calls temporary.
+        temporary = tempfile.TemporaryDirectory(dir=Path.home() if os.name == "nt" else None)
         self.addCleanup(temporary.cleanup)
         self.home = Path(temporary.name).resolve() / "invention-user"
         self.home.mkdir()
