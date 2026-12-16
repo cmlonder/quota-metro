@@ -10,7 +10,7 @@ const MAX_BYTES = 30e6, MAX_RUNS = 60000, DAY = 86400e3;
 const da = t => { const [h, m] = t.slice(-5).split(/\D/).map(Number), n = m || h, d = n % 10; return t + "'" + (d ? ['', 'de', 'de', 'te', 'te', 'te', 'da', 'de', 'de', 'da'][d] : ['da', 'da', 'de', 'da', 'ta', 'de'][n / 10]); };
 const WORDS = {
 en: {
-  own: 'See your own', sample: 'This is an invented example.', screens: ['Project', 'Map', 'Day', 'Week', 'Jobs'],
+  own: 'See your own', sample: 'This is an invented example.', screens: ['Project', 'Day', 'Week', 'Jobs'],
   yours: (n, d) => `Your file: ${n} runs over ${d} days. It stays in this tab.`, back: 'Back to the example',
   unknownProject: 'Unknown project', home: 'Home folder', temp: 'Temporary folder', noModel: 'model unknown', noTime: '(time unknown)',
   today: 'Today', yesterday: 'Yesterday', and: ' and ', close: 'Close', projects: 'Projects', days: 'Days',
@@ -40,10 +40,7 @@ en: {
   search: 'Search jobs, projects or models', all: 'All agents', subOnly: 'Subagents only', callOnly: 'Other agents only', limOnly: 'Stopped by a limit', older: 'Show older jobs', noMatch: 'Nothing matches your search.', noJobs: 'In these records no agent called another one. When one does, its jobs are listed here.',
   thread: n => `Thread ${n}`, threads: n => n == 1 ? '1 thread' : `${n} threads`, byThread: n => `Threads (${n})`, oneLine: 'One line', view: 'How to show the day', direct: s => `${s}, session unknown`,
   spentIn: (t, d, k) => `${t} of work${d > 1 ? ` over ${d} days` : ''}${k ? `, ${k} tokens` : ''}.`, gave: (c, n) => (c ? ` Sent ${c == 1 ? 'one job' : c + ' jobs'} to other agents.` : '') + (n ? ` Used subagents ${n == 1 ? 'once' : n + ' times'}.` : ''),
-  went: s => `${s} picked the work up in another thread:`, came: s => `${s} ran out and this thread took the work over from:`, allThreads: n => `Show ${n} more threads`, busy: (n, m) => `The ${n} busiest of ${m} threads are on the tracks.`, busyMap: (n, m) => `The ${n} busiest of ${m} projects are on the map.`, allStations: n => `Show the whole line, ${n} more stations`, pick: 'Open a thread to see its stations.',
-  play: 'Play', pause: 'Pause', seek: 'Time of day', zoomIn: 'Zoom in', zoomOut: 'Zoom out', whole: 'Show everything', hint: 'Every track is a thread. Play the day, or press a train to open its thread.', mapHint: 'Press a platform to open it.', cat: 'Meow.',
-  evStart: (n, m) => `${n} starts with ${m}.`, evStop: (s, n) => `${s} runs out in ${n}.`, evTake: (s, n) => `${s} takes over in ${n}.`, evSent: (n, s) => `${n} sends a job to ${s}.`, evSub: n => `${n} calls a subagent.`,
-  mapHead: (t, p) => `${t == 1 ? 'One thread' : t + ' threads'} at work in ${p == 1 ? 'one project' : p + ' projects'}.`, mapLead: 'Each platform is a project and each track on it is a thread. Trains move while their thread works; a red signal is a reached limit.', mapOne: (p, n) => `${p}: ${n == 1 ? 'one thread' : n + ' threads'}`, toMap: 'All projects', toProject: 'Open the project',
+  went: s => `${s} picked the work up in another thread:`, came: s => `${s} ran out and this thread took the work over from:`, allThreads: n => `Show ${n} more threads`, allStations: n => `Show the whole line, ${n} more stations`, pick: 'Open a thread to see its stations.',
   foot: (a, b, c) => `${a} runs in this file: the project is known for ${b}, the model for ${c}.`, footBad: n => ` ${n} damaged lines were skipped.`,
   foot2: 'Only records on the computer where the reader ran are included; cloud sessions are not. Independent project, not affiliated with Anthropic or OpenAI.',
   ownHead: 'See your own line', ownLead: 'Your records are read on your computer. This page reads the small file in your browser and sends it nowhere.',
@@ -64,7 +61,7 @@ en: {
     read: ['The browser could not open this file.', () => 'Choose it again. Folders cannot be opened.']},
 },
 tr: {
-  own: 'Kendi verini gör', sample: 'Buradaki veriler uydurma bir örnek.', screens: ['Proje', 'Harita', 'Gün', 'Hafta', 'İşler'],
+  own: 'Kendi verini gör', sample: 'Buradaki veriler uydurma bir örnek.', screens: ['Proje', 'Gün', 'Hafta', 'İşler'],
   yours: (n, d) => `Kendi dosyan: ${d} günde ${n} çalışma. Dosya bu sekmeden dışarı çıkmaz.`, back: 'Örneğe dön',
   unknownProject: 'Projesi bilinmiyor', home: 'Ana klasör', temp: 'Geçici klasör', noModel: 'model bilinmiyor', noTime: '(süresi bilinmiyor)',
   today: 'Bugün', yesterday: 'Dün', and: ' ve ', close: 'Kapat', projects: 'Projeler', days: 'Günler',
@@ -94,10 +91,7 @@ tr: {
   search: 'İş, proje ya da model ara', all: 'Bütün ajanlar', subOnly: 'Yalnız alt ajanlar', callOnly: 'Yalnız başka ajanlar', limOnly: 'Kota bitince duranlar', older: 'Daha eski işleri göster', noMatch: 'Aramana uyan iş yok.', noJobs: 'Bu kayıtlarda hiçbir ajan bir başkasını çağırmamış. Çağırdığında işler burada listelenir.',
   thread: n => `Thread ${n}`, threads: n => `${n} thread`, byThread: n => `Thread'ler (${n})`, oneLine: 'Tek hat', view: 'Günün gösterimi', direct: s => `${s}, oturumu bilinmiyor`,
   spentIn: (t, d, k) => `${d > 1 ? d + ' günde ' : ''}${t} çalıştı${k ? `, ${k} token kullandı` : ''}.`, gave: (c, n) => (c ? ` Başka ajanlara ${c} iş gönderdi.` : '') + (n ? ` Alt ajanları ${n} kez çalıştırdı.` : ''),
-  went: s => `İşe ${s} başka bir thread'de devam etti:`, came: s => `${s} kotası bitince işi şu thread'den devraldı:`, allThreads: n => `${n} thread daha göster`, busy: (n, m) => `${m} thread'in en çok çalışan ${n} tanesi raylarda.`, busyMap: (n, m) => `${m} projenin en çok çalışan ${n} tanesi haritada.`, allStations: n => `Hattın tamamını göster, ${n} durak daha var`, pick: 'Duraklarını görmek için bir thread aç.',
-  play: 'Oynat', pause: 'Duraklat', seek: 'Günün saati', zoomIn: 'Yakınlaştır', zoomOut: 'Uzaklaştır', whole: 'Tamamını göster', hint: 'Her ray bir thread. Günü oynat ya da bir trene basıp thread\'ini aç.', mapHint: 'Açmak istediğin perona bas.', cat: 'Miyav.',
-  evStart: (n, m) => `${n}: ${m} ile başladı.`, evStop: (s, n) => `${n}: ${s} kotası bitti.`, evTake: (s, n) => `${n}: işi ${s} devraldı.`, evSent: (n, s) => `${n}: başka ajana iş gitti, ${s}.`, evSub: n => `${n}: alt ajan çağırdı.`,
-  mapHead: (t, p) => `${p} projede ${t} thread çalıştı.`, mapLead: 'Her peron bir proje, üstündeki her ray bir thread. Thread çalışırken treni ilerler, kırmızı işaret kotanın bittiği yerdir.', mapOne: (p, n) => `${p}: ${n} thread`, toMap: 'Bütün projeler', toProject: 'Projeyi aç',
+  went: s => `İşe ${s} başka bir thread'de devam etti:`, came: s => `${s} kotası bitince işi şu thread'den devraldı:`, allThreads: n => `${n} thread daha göster`, allStations: n => `Hattın tamamını göster, ${n} durak daha var`, pick: 'Duraklarını görmek için bir thread aç.',
   foot: (a, b, c) => `Dosyadaki ${a} çalışmanın ${b} tanesinde proje, ${c} tanesinde model biliniyor.`, footBad: n => ` Bozuk ${n} satır atlandı.`,
   foot2: 'Yalnız okuyucunun çalıştığı bilgisayardaki kayıtlar görünür, buluttaki oturumlar görünmez. Bağımsız bir projedir; Anthropic ya da OpenAI ile bağlantısı yoktur.',
   ownHead: 'Kendi hattını gör', ownLead: 'Kayıtların kendi bilgisayarında okunur. Bu sayfa küçük dosyayı tarayıcında açar, hiçbir yere göndermez.',
@@ -191,7 +185,7 @@ function localSample() {
 }
 
 /* ---------- state ---------- */
-let lang = O ? 'tr' : 'en', W = WORDS.en, TH = [], mode = 'threads', openT = null, whole = false, everyone = false, focus = null, talk = [], D, own = false, page = 'project', project = 0, day = 0, week = 0, shown = 40, picked = [], cache = new Map(), DAYS = [], ORDER = [], byRun = new Map();
+let lang = O ? 'tr' : 'en', W = WORDS.en, TH = [], mode = 'threads', openT = null, whole = false, everyone = false, D, own = false, page = 'project', project = 0, day = 0, week = 0, shown = 40, picked = [], cache = new Map(), DAYS = [], ORDER = [], byRun = new Map();
 try { if (!O && localStorage.getItem('quota-metro-lang') === 'tr') lang = 'tr'; } catch {}
 
 const loc = () => lang == 'tr' ? 'tr-TR' : 'en-GB';
@@ -283,7 +277,7 @@ function load(data, mine) {
   }
   for (const l of D.limits) { has.add(midnight(l.t)); has.add(l.p + '|' + midnight(l.t)); add(act, l.p, 0); }
   for (const w of D.switches) { if (!byRun.has(w.run)) byRun.set(w.run, []); byRun.get(w.run).push(w); }
-  makeThreads(); openT = null; focus = null; if (O && O.decorate) O.decorate(D);
+  makeThreads(); openT = null; if (O && O.decorate) O.decorate(D);
   D.has = has;
   const all = [...has].filter(x => typeof x == 'number').sort((a, b) => b - a); DAYS = [];
   for (let t = all[0]; t >= all.at(-1) && DAYS.length < 400; t = plus(t, -1)) DAYS.push(t);
@@ -366,14 +360,8 @@ project() {
   $('proj').innerHTML = projChips(project); $('proj').setAttribute('aria-label', W.projects); dayChips(t => D.has.has(project + '|' + t));
   $('head').innerHTML = h.split(/(?<=\.) /).map(x => `<span>${esc(x)}</span>`).join(' '); $('lead').textContent = l;
   if (openT == null || !ts.some(t => t.k == openT)) { const hot = ts.filter(t => t.to.some(x => x.w.limit != null && x.t0 >= day && x.t0 < plus(day, 1)))[0] || ts.find(t => t.limits.some(x => x.t >= day && x.t < plus(day, 1))), work = t => t.runs.reduce((a, r) => a + (r.kind == 'main' && r.b < plus(day, 1) && r.e > day ? r.d : 0), 0); openT = ts.length ? (hot || [...ts].sort((a, b) => work(b) - work(a))[0]).k : null; whole = false; }
-  yard([project], false); body();
+  body();
   center();
-},
-map() {
-  const ps = ORDER.filter(p => D.has.has(p + '|' + day)), all = ps.map(p => threadsOn(p, day)), n = all.reduce((a, x) => a + x.length, 0); if (!ps.includes(focus)) focus = null;
-  dayChips(t => D.has.has(t)); $('proj').innerHTML = ps.length ? `<button data-f="" aria-pressed="${focus == null}">${W.toMap}</button>` + ps.map(p => `<button data-f="${p}" aria-pressed="${p == focus}">${esc(pname(p))}</button>`).join('') : ''; $('proj').setAttribute('aria-label', W.projects);
-  $('head').textContent = n ? W.mapHead(n, ps.length) : W.empty; $('lead').textContent = n ? W.mapLead : '';
-  yard(ps, true); crew(); center(); if (focus != null) $('head').textContent = W.mapOne(pname(focus), threadsOn(focus, day).length);
 },
 day() {
   const rows = ORDER.map(p => [p, D.has.has(p + '|' + day) ? stations(p, day) : []]).filter(r => r[1].length), lim = rows.flatMap(r => r[1]).filter(s => s.kind == 'limit').length, sw = rows.flatMap(r => r[1]).flatMap(s => s.sw).filter(w => w.limit != null && w.t >= day).length;
@@ -381,7 +369,7 @@ day() {
   const all = rows.flatMap(r => r[1]), end = plus(day, 1), H = 36e5, a = Math.max(day, Math.floor(Math.min(...all.map(s => s.b)) / H) * H), b = Math.min(end, Math.ceil(Math.max(...all.map(s => s.e)) / H) * H), at = t => Math.min(100, Math.max(0, (t - a) / (b - a) * 100));
   $('view').innerHTML = rows.length ? key([...new Set(all.map(s => s.s))].sort((x, y) => x - y)) + `<div class="hrs" aria-hidden="true"><span><i>${clock(a)}</i><i>${clock((a + b) / 2)}</i><i>${clock(b)}</i></span></div>` + rows.map(([p, l]) => {
     const m = new Map(); for (const s of l) for (const r of s.runs) add(m, r.s, r.d); const n = l.filter(s => s.kind == 'limit').length;
-    return `<button class="pr" data-p="${p}" data-d="${day}"><h2>${esc(pname(p))}</h2><span class="mini" aria-hidden="true">${l.filter(s => s.kind != 'limit').map(s => `<i class="b${color(s.s)}" style="left:min(${at(s.b)}%,100% - 8px);width:${at(s.e) - at(s.b)}%;${s.kind == 'called' ? 'height:6px;top:15px' : ''}"></i>`).join('')}${l.filter(s => s.kind == 'limit').map(s => `<u style="left:${at(s.b)}%"></u>`).join('')}</span><p>${top(m).map(([s, t]) => esc(src(s)) + ' ' + known(t)).join(', ')}${n ? `${m.size ? ', ' : ''}<b>${W.limitsN(n)}</b>` : ''}</p></button>`;
+    return `<button class="pr" data-p="${p}" data-d="${day}"><h2>${esc(pname(p))}</h2><span class="mini" aria-hidden="true">${l.filter(s => s.kind != 'limit').map(s => `<i class="b${color(s.s)}" style="left:min(${at(s.b)}%,100% - 8px);width:${at(s.e) - at(s.b)}%;${s.kind == 'called' ? 'height:6px;top:15px' : ''}"></i>`).join('')}${l.filter(s => s.kind == 'limit').map(s => `<u style="left:${at(s.b)}%"></u>`).join('')}</span><p>${[W.threads(threadsOn(p, day).length), ...top(m).map(([s, t]) => esc(src(s)) + ' ' + known(t))].join(', ')}${n ? `, <b>${W.limitsN(n)}</b>` : ''}</p></button>`;
   }).join('') : `<p class="none">${W.empty}</p>`;
 },
 week() {
@@ -423,7 +411,7 @@ function lineOf(list) {
   const ss = [...new Set(list.map(s => s.s))], days = new Set(list.map(s => midnight(s.b))), head = mode == 'threads' && (days.size > 1 || !days.has(day)); let d0 = 0;
   return `<div id="line" style="--w:${Math.max(62, 44 + (ss.length - 1) * (ss.length > 3 ? 26 : 42))}px"><svg aria-hidden="true"></svg>` + list.map((s, i) => { const d = midnight(s.b), h = head && d != d0 ? `<h3 class="dd">${esc(date(d))}</h3>` : ''; d0 = d; return h + stationRow(s, i); }).join('') + '</div>';
 }
-/* The day's hours, shared by the small lines in a list and by the model railway. */
+/* The day's hours, shared by the small lines in a list and by the threads. */
 function hours(list) { const H = 36e5, end = plus(day, 1), a = Math.max(day, Math.floor(Math.min(...list.map(s => s.b)) / H) * H), b = Math.min(end, Math.ceil(Math.max(...list.map(s => s.e)) / H) * H); return [a, Math.max(b, a + H)]; }
 const axis = (a, b) => `<div class="hrs" aria-hidden="true"><span><i>${clock(a)}</i><i>${clock((a + b) / 2)}</i><i>${clock(b)}</i></span></div>`;
 const today = t => { const end = plus(day, 1); return group(t.runs.filter(r => r.b < end && r.e > day), t.limits.filter(l => l.t >= day && l.t < end)); };
@@ -438,67 +426,18 @@ function threadFold(t) {
   const link = (text, x) => `<p>${esc(text)} <button class="ln" data-t="${x.k}">${esc(tname(x))}</button></p>`, uniq = (a, k) => [...new Map(a.map(x => [x[k].k, x])).values()].slice(0, 3);
   return `<div class="sum"><p>${esc(W.spentIn(known(main.reduce((a, r) => a + r.d, 0) || t.runs.reduce((a, r) => a + r.d, 0)), days, spent ? tokens(spent) : '') + W.gave(called, subs))}</p>${uniq(t.to.filter(x => x.w.limit != null), 'b').map(x => link(W.went(src(x.w.to.s)), x.b)).join('')}${uniq(t.from.filter(x => x.w.limit != null), 'a').map(x => link(W.came(src(x.w.from.s)), x.a)).join('')}</div>${line.length > picked.length ? `<button class="btn lt" id="allst">${W.allStations(line.length - picked.length)}</button>` : ''}${lineOf(picked)}`;
 }
-/* What lies under the model railway on the project screen: the threads, or the whole day on one line. */
-function body(animate) {
+/* The project screen: the threads, or the whole day on one line. */
+function body() {
   const ts = threadsOn(project, day), list = stations(project, day); if (!list.length) { picked = []; $('view').innerHTML = `<p class="none">${W.empty}</p>`; $('side').innerHTML = ''; return; }
   const tabs = `<div class="tabs" role="group" aria-label="${W.view}"><button data-m="threads" aria-pressed="${mode == 'threads'}">${W.byThread(ts.length)}</button><button data-m="line" aria-pressed="${mode == 'line'}">${W.oneLine}</button></div>`;
   if (mode == 'line') { picked = list; $('view').innerHTML = tabs + lineOf(list); }
-  else { const [a, b] = hours(list); picked = []; $('view').innerHTML = tabs + axis(a, b) + busiest(ts, day, everyone ? 1e9 : 20, openT).map(t => { const on = t.k == openT; return `<div class="th ${on ? 'on' : ''}">${threadRow(t, a, b, on)}${on ? `<div class="fold ${animate ? '' : 'out'}"><div>${threadFold(t)}</div></div>` : ''}</div>`; }).join('') + rest(ts); }
-  if (animate) { const f = document.querySelector('.fold'); if (f) { f.offsetHeight; f.classList.add('out'); } }
+  else { const [a, b] = hours(list); picked = []; $('view').innerHTML = tabs + key([...new Set(list.map(s => s.s))].sort((x, y) => x - y)) + axis(a, b) + busiest(ts, day, everyone ? 1e9 : 20, openT).map(t => { const on = t.k == openT; return `<div class="th ${on ? 'on' : ''}">${threadRow(t, a, b, on)}${on ? `<div class="fold">${threadFold(t)}</div>` : ''}</div>`; }).join('') + rest(ts); }
   draw(); if (!picked.length) { $('side').innerHTML = `<p class="none">${W.pick}</p>`; return; }
   let i = picked.findIndex(s => s.b >= day && s.sw.some(w => w.limit != null)); if (i < 0) i = picked.findIndex(s => s.kind == 'limit' && s.b >= day && s.b < plus(day, 1)); if (i < 0) i = picked.findIndex(s => s.e > day); select(Math.max(0, i));
 }
 const rest = ts => { const n = ts.length - busiest(ts, day, everyone ? 1e9 : 20).length; return n ? `<button class="btn lt" id="allth">${W.allThreads(n)}</button>` : ''; };
-/* Under the map: the projects of the day, or the threads of the one that is open. */
-function crew() {
-  if (focus == null) { const ps = ORDER.filter(p => D.has.has(p + '|' + day)), all = ps.flatMap(p => stations(p, day)); if (!all.length) { $('view').innerHTML = `<p class="none">${W.empty}</p>`; return; }
-    $('view').innerHTML = key([...new Set(all.map(s => s.s))].sort((x, y) => x - y)) + ps.map(p => { const ts = threadsOn(p, day), n = stations(p, day).filter(s => s.kind == 'limit').length; return `<button class="pr tr" data-f="${p}"><h2>${esc(pname(p))}</h2><p>${esc([W.threads(ts.length), ...new Set(ts.map(t => src(t.s)))].join(', '))}${n ? `, <b>${W.limitsN(n)}</b>` : ''}</p></button>`; }).join(''); return; }
-  const ts = threadsOn(focus, day), [a, b] = hours(stations(focus, day));
-  $('view').innerHTML = `<div class="crewh">${key([...new Set(stations(focus, day).map(s => s.s))].sort((x, y) => x - y))}<button class="btn lt" data-p="${focus}" data-d="${day}">${W.toProject}</button></div>` + axis(a, b) + busiest(ts, day, everyone ? 1e9 : 20).map(t => threadRow(t, a, b, null)).join('') + rest(ts);
-}
-
-/* ---------- the model railway ---------- */
-const TRACKS = 14, PLATFORMS = 12;
-let more = '', scene = null, marked = null, shownFirst = false;
-function slabOf(p, map) {
-  const end = plus(day, 1), every = threadsOn(p, day), ts = busiest(every, day, TRACKS, openT), at = new Map(ts.map((t, i) => [t, i])), clip = t => Math.min(end, Math.max(day, t)), kinds = {main: 'main', subagent: 'sub', called: 'called'}, where = map ? pname(p) + ', ' : '';
-  const lanes = ts.map(t => {
-    const rs = t.runs.filter(r => r.b < end && r.e > day), segs = [], last = {}; for (const r of rs) { let k = kinds[r.kind]; if (!rs.some(x => x.kind == 'main')) k = 'main'; const c = last[k + r.s]; if (c && r.b <= c.e + 12e4) { c.e = Math.max(c.e, clip(r.e)); continue; } const g = {b: clip(r.b), e: clip(r.e), c: color(r.s), s: r.s, kind: k, m: r.model}; last[k + r.s] = g; segs.push(g); }
-    const stops = t.limits.filter(l => l.t >= day && l.t < end).map(l => l.t), name = where + '“' + tname(t) + '”', took = t.from.filter(x => x.w.limit != null && x.w.t >= day && x.w.t < end), f = segs.find(g => g.kind == 'main');
-    if (f && !took.some(x => Math.abs(x.w.t - f.b) < 6e4)) talk.push([f.b, W.evStart(name, f.m ? mname(f.m) : src(f.s))]); for (const x of took) talk.push([x.w.t, W.evTake(src(x.w.to.s), name)]); for (const l of t.limits) if (l.t >= day && l.t < end) talk.push([l.t, W.evStop(src(l.s), name)]);
-    for (const g of segs) if (g.kind != 'main') talk.push([g.b, g.kind == 'sub' ? W.evSub(name) : W.evSent(name, src(g.s))]);
-    return {id: t.k, name: tname(t), c: color(t.s), segs, stops};
-  });
-  const links = ts.flatMap(t => t.to.filter(x => x.w.t >= day && x.w.t < end && x.t0 >= day && at.has(x.b)).map(x => ({from: at.get(t), to: at.get(x.b), t0: x.t0, t1: x.w.t, c: color(x.w.to.s)})));
-  return {id: p, name: pname(p), note: W.threads(every.length), lanes, links};
-}
-function yard(ps, map) {
-  let cut = ''; if (map && ps.length > PLATFORMS) { const work = p => threadsOn(p, day).reduce((a, t) => a + Math.min(workOn(t, day), 1e14), 0), top = new Set([...ps].sort((a, b) => work(b) - work(a)).slice(0, PLATFORMS)), n = ps.length; ps = ps.filter(p => top.has(p) || p === focus); cut = ' ' + W.busyMap(ps.length, n); }
-  if (!map && ps.length) { const n = threadsOn(ps[0], day).length; if (n > TRACKS) cut = ' ' + W.busy(TRACKS, n); } more = cut;
-  $('yard').hidden = $('drive').hidden = !ps.length || !D.has.has(map ? day : ps[0] + '|' + day); if ($('yard').hidden) { if (scene) scene.stop(); return; }
-  scene ??= new Scene($('scene'), {clock, hour: t => { const d = new Date(t); return d.getHours() + d.getMinutes() / 60; }, arrange: h => { $('yard').style.height = h ? h + 'px' : ''; }, hover: tip, pick, cat: () => say(W.cat), tick: (t, on) => { $('seek').value = t; if (!on) $('play').textContent = W.play; tell(); }});
-  talk = []; marked = null; $('yard').classList.toggle('map', map); const [a, b] = hours(ps.flatMap(p => stations(p, day)));
-  scene.set(ps.map(p => slabOf(p, map)), {a, b, one: !map, focus: map ? focus : null}); talk.sort((x, y) => x[0] - y[0]);
-  $('scene').setAttribute('aria-label', `${$('head').textContent} ${$('lead').textContent}`); $('seek').min = a; $('seek').max = scene.b; $('seek').value = scene.b; $('seek').setAttribute('aria-label', W.seek); $('play').textContent = W.play; tip(null); tell();
-  for (const [id, t] of [['zin', W.zoomIn], ['zout', W.zoomOut], ['zall', W.whole]]) { $(id).setAttribute('aria-label', t); $(id).title = t; }
-  if (!shownFirst) { shownFirst = true; if (!scene.still.matches) setTimeout(() => { if (scene.T == scene.b && !scene.playing) start(8); }, 900); }
-}
-const say = t => { $('say').textContent = t; };
-function tell() { const t = scene.T, x = talk.filter(e => e[0] <= t).at(-1), end = t >= scene.b; $('tick').textContent = clock(t); $('seek').setAttribute('aria-valuetext', clock(t)); say(end ? page == 'map' && focus == null ? W.mapHint + more : W.hint + (page == 'map' ? '' : more) : x ? `${clock(x[0])}  ${x[1]}` : ''); }
-const start = n => { scene.play(n); $('play').textContent = W.pause; };
-function tip(hit, at) {
-  const el = $('tip'); el.hidden = !hit || hit.cat || !(hit.lane && (page == 'project' || hit.slab.u > .6) || page == 'map'); if (el.hidden) return;
-  const far = page == 'map' && hit.slab.u < .6, g = hit.seg; el.innerHTML = far ? `<b>${esc(hit.slab.name)}</b>${esc(hit.slab.note)}` : `<b>${esc(hit.lane.name)}</b>${g ? esc(`${src(g.s)}${g.m ? ', ' + mname(g.m) : ''}, ${clock(g.b)} – ${clock(g.e)}`) : ''}`;
-  el.style.left = Math.min(Math.max(8, at[0] + 14), $('yard').clientWidth - el.offsetWidth - 8) + 'px'; el.style.top = Math.max(4, at[1] - el.offsetHeight - 12) + 'px';
-}
-function pick(hit) {
-  if (page == 'map' && hit.slab.id !== focus) return aim(hit.slab.id);
-  if (!hit.lane) return; if (page == 'map') return visit(hit.lane.id);
-  if (marked === hit.lane.id) { marked = scene.mark = null; return scene.wake(); } unfold(hit.lane.id, true);
-}
-function aim(p) { focus = p; everyone = false; if (p != null && !scene.slabs.some(s => s.id === p)) return render(); setTimeout(tell); const ps = ORDER.filter(q => D.has.has(q + '|' + day)); $('head').textContent = p == null ? W.mapHead(ps.reduce((a, q) => a + threadsOn(q, day).length, 0), ps.length) : W.mapOne(pname(p), threadsOn(p, day).length); document.querySelectorAll('#proj [data-f]').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === (p == null ? '' : String(p)))); scene.aim(p); crew(); tip(null); center(); }
-function visit(k) { const t = TH[k]; project = t.p; if (!threadsOn(t.p, day).includes(t)) day = midnight(t.runs.at(-1).b); openT = k; whole = false; mode = 'threads'; go('project'); marked = scene.mark = k; scene.wake(); }
-function unfold(k, seen) { openT = k; whole = false; mode = 'threads'; marked = scene.mark = k; scene.wake(); body(true); if (k != null && seen) { const el = document.querySelector('.th.on'); if (el) el.scrollIntoView({block: 'nearest', behavior: scene.still.matches ? 'auto' : 'smooth'}); } }
+function visit(k) { const t = TH[k]; project = t.p; if (!threadsOn(t.p, day).includes(t)) day = midnight(t.runs.at(-1).b); openT = k; whole = false; mode = 'threads'; go('project'); }
+function unfold(k) { openT = k; whole = false; mode = 'threads'; body(); if (k != null) { const el = document.querySelector('.th.on'); if (el) el.scrollIntoView({block: 'nearest'}); } }
 
 function render() {
   everyone = false;
@@ -507,7 +446,7 @@ function render() {
   $('own').textContent = W.own;
   $('from').innerHTML = O ? esc(O.from(when)) : own ? `${esc(W.yours(count(D.runs.length), D.days ?? DAYS.length))} <button id="back">${W.back}</button>` : W.sample;
   document.querySelectorAll('#nav button').forEach((b, i) => { b.textContent = W.screens[i]; b.dataset.e == page ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'); });
-  const rails = page == 'project' || page == 'map'; $('proj').hidden = !rails; $('days').hidden = !rails && page != 'day'; if (!rails) { $('yard').hidden = $('drive').hidden = true; if (scene) scene.stop(); } for (const id of ['gh', 'own', 'langs']) $(id).hidden = !!O; if (O) $('name').textContent = O.name; $('find').hidden = page != 'jobs'; $('kick').hidden = page != 'week' && !(page == 'jobs' && own); const alone = ['day', 'week', 'map'].includes(page); $('side').hidden = alone; $('main').classList.toggle('one', alone);
+  const rails = page == 'project'; $('proj').hidden = !rails; $('days').hidden = !rails && page != 'day'; for (const id of ['gh', 'own', 'langs']) $(id).hidden = !!O; if (O) $('name').textContent = O.name; $('find').hidden = page != 'jobs'; $('kick').hidden = page != 'week' && !(page == 'jobs' && own); const alone = ['day', 'week'].includes(page); $('side').hidden = alone; $('main').classList.toggle('one', alone);
   $('q').placeholder = W.search; $('q').setAttribute('aria-label', W.search); const f = $('flt').value; $('flt').setAttribute('aria-label', W.all); $('flt').innerHTML = [['', W.all], ['call', W.callOnly], ['sub', W.subOnly], ['lim', W.limOnly]].map(([v, t]) => `<option value="${v}">${t}</option>`).join(''); $('flt').value = f;
   $('view').innerHTML = $('side').innerHTML = ''; VIEWS[page]();
   const known = D.runs.filter(r => D.projects[r.p] != null).length, mk = D.runs.filter(r => r.model).length;
@@ -549,26 +488,22 @@ document.addEventListener('click', v => {
     case 'en': case 'tr': lang = b.id; try { localStorage.setItem('quota-metro-lang', lang); } catch {} return render();
     case 'own': return dialog(); case 'dx': return $('dlg').close();
     case 'back': load(check(localSample()), false); return go('project');
-    case 'play': if (scene.playing) { scene.stop(); b.textContent = W.play; } else start(page == 'map' ? 16 : 12); return;
-    case 'zin': return scene.zoomAt(1.5, undefined, undefined, true); case 'zout': return scene.zoomAt(1 / 1.5, undefined, undefined, true); case 'zall': if (page == 'map' && focus != null) return aim(null); return scene.fit();
-    case 'allth': everyone = true; return page == 'map' ? crew() : body();
+    case 'allth': everyone = true; return body();
     case 'allst': whole = true; return body();
     case 'wb': week++; return render(); case 'wf': week--; return render(); case 'more': shown += 40; return VIEWS.jobs();
     case 'dl': saver.save({filename: 'quota_metro.py', data: READER}).then(() => $('m1').textContent = W.saved, () => $('m1').textContent = W.notSaved); return;
     case 'cc': return copy(READER, 'm1', W.saveAs); case 'cp': return copy(command(), 'm2', W.copied);
   }
-  if (d.e) { if (['project', 'day', 'map'].includes(d.e)) { if (!D.has.has(d.e != 'project' ? day : project + '|' + day)) day = DAYS.find(t => D.has.has(d.e != 'project' ? t : project + '|' + t)) ?? DAYS[0]; } return go(d.e); }
+  if (d.e) { if (['project', 'day'].includes(d.e)) { if (!D.has.has(d.e != 'project' ? day : project + '|' + day)) day = DAYS.find(t => D.has.has(d.e != 'project' ? t : project + '|' + t)) ?? DAYS[0]; } return go(d.e); }
   if (d.i) return select(+d.i, true);
   if (d.m) { mode = d.m; return body(); }
-  if (d.f != null) { aim(d.f === '' ? null : +d.f); if (b.closest('#view') && $('yard').getBoundingClientRect().top < 0) $('yard').scrollIntoView({block: 'start', behavior: scene.still.matches ? 'auto' : 'smooth'}); return; }
-  if (d.t) { const k = +d.t; if (page != 'project') return visit(k); if (b.classList.contains('ln') && !threadsOn(project, day).includes(TH[k])) return visit(k); return unfold(openT === k && !b.classList.contains('ln') ? null : k, b.classList.contains('ln')); }
+  if (d.t) { const k = +d.t; if (b.classList.contains('ln') && !threadsOn(project, day).includes(TH[k])) return visit(k); return unfold(openT === k && !b.classList.contains('ln') ? null : k); }
   if (d.p) { project = +d.p; if (d.d) day = +d.d; else if (!D.has.has(project + '|' + day)) day = DAYS.find(t => D.has.has(project + '|' + t)); return page == 'project' ? render() : go('project'); }
   if (d.d) { day = +d.d; render(); }
 });
 document.addEventListener('change', v => { const t = v.target;
   if (t.id == 'file') { if (t.files[0]) open(t.files[0]); t.value = ''; }
   else if (['od', 'oh', 'os', 'ow'].includes(t.id)) { opt = {days: +$('od').value, hide: $('oh').checked, sum: $('os').checked, win: $('ow').checked}; $('cmd').textContent = command(); $('sn').hidden = !opt.sum; } });
-$('seek').oninput = v => { scene.stop(); $('play').textContent = W.play; scene.seek(+v.target.value); tell(); };
 $('q').oninput = $('flt').onchange = () => { shown = 40; VIEWS.jobs(); };
 document.addEventListener('keydown', v => { if (v.key == 'Escape') document.body.classList.remove('open'); });
 addEventListener('hashchange', () => { const h = location.hash.slice(1); if (NAMES.includes(h) && h != page) go(h); });

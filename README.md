@@ -26,15 +26,12 @@ drop the file on the page. (`python3 build.py` makes `dist/index.html`.)
 | `--summaries` | adds short job names; off by default |
 | `--output FILE` | where to write |
 
-Five screens, each for one question. **Project**: what happened here on this day? **Map**: who is at work in every
-project? **Day**: who ran where? **Week**: where did the time go? **Jobs**: what did one agent hand to another?
+Four screens, each for one question. **Project**: what happened here on this day? **Day**: who ran where?
+**Week**: where did the time go? **Jobs**: what did one agent hand to another?
 English and Turkish.
 
-On the project and map screens every thread (one session, with the subagents and jobs it started) is a track with its
-own train. Play the day back, drag the clock, zoom in, press a train to open that thread's own line from its first
-station to its last.
-
-![The map: every project is a platform and every thread is a track](docs/map.png)
+On the project screen every thread (one session, with the subagents and jobs it started) has its own line. Press a
+thread to see it from its first station to its last.
 
 ## Privacy
 
