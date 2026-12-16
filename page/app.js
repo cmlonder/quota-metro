@@ -15,7 +15,7 @@ en: {
   today: 'Today', yesterday: 'Yesterday', and: ' and ', close: 'Close', projects: 'Projects', days: 'Days',
   ran: s => `${s} ran out.`, took: s => ` ${s} took over.`, waited: ' Work waited for the reset.',
   modelOut: (a, b) => `The limit for ${a} ran out. Work went on with ${b}.`,
-  clear: s => `A clear run on ${s}.`, empty: 'No work on this day.',
+  clear: s => `${s} did not reach a limit.`, empty: 'No work on this day.',
   hit: t => `The limit was reached at ${t}.`, next: (s, d) => ` ${s} started ${d} later.`, again: t => ` Work started again at ${t}.`,
   nothing: ' Nothing else ran here that day.', sent: n => n == 1 ? ' One job was handed to another agent.' : ` ${n} jobs were handed to other agents.`,
   noneSent: ' Nothing was handed to another agent.', spent: (d, m) => `${d} of work with ${m}.`,
@@ -31,9 +31,9 @@ en: {
   stopped: (t, r) => `The limit was reached at ${t}; ${r}.`,
   outcomes: {done: 'finished', interrupted: 'interrupted', limit: 'stopped by a limit', error: 'ended with an error'}, noEnd: 'The records do not say how it ended.',
   cmds: {git: 'git', github: 'GitHub', test: 'Tests', build: 'Builds', package: 'Package installs', script: 'Scripts', files: 'File commands', web: 'Web requests', agent: 'Other agents', other: 'Other'},
-  dayHead: n => n == 1 ? 'One project was on the move.' : `${n} projects were on the move.`, dayLimits: n => n == 1 ? 'One limit was reached' : `${n} limits were reached`, dayNoLimit: 'No limit was reached.',
+  dayHead: n => n == 1 ? 'Work on one project.' : `Work on ${n} projects.`, dayLimits: n => n == 1 ? 'One limit was reached' : `${n} limits were reached`, dayNoLimit: 'No limit was reached.',
   daySw: n => n == 1 ? ', and one change of tool or model followed from a limit.' : n ? `, and ${n} changes of tool or model followed from limits.` : '.', limitsN: n => n == 1 ? '1 limit' : `${n} limits`,
-  weekHead: p => `Most of the time went to ${p}.`, weekLead: (n, l) => `${n} of agent work in these days. ${l ? (l == 1 ? 'One limit was reached' : `${l} limits were reached`) : 'No limit was reached'}. Longer bars mean more time; a red square marks a limit.`, weekNone: 'No work in these days.',
+  weekHead: p => `Most of the time went to ${p}.`, weekLead: (n, l) => `${n} of agent work in these days. ${l ? (l == 1 ? 'One limit was reached' : `${l} limits were reached`) : 'No limit was reached'}. Longer bars mean more time; a red mark is a limit.`, weekNone: 'No work in these days.',
   earlier: 'Earlier', later: 'Later',
   jobsHead: n => n ? (n == 1 ? 'One job was handed over.' : `${n} jobs were handed over.`) : 'No jobs were handed over.', jobsLead: 'Work that one agent gave to another agent or to its own subagents.', jobsFound: n => n == 1 ? 'One job matches.' : `${n} jobs match.`,
   search: 'Search jobs, projects or models', all: 'All agents', subOnly: 'Subagents only', callOnly: 'Other agents only', limOnly: 'Stopped by a limit', older: 'Show older jobs', noMatch: 'Nothing matches your search.', noJobs: 'In these records no agent called another one. When one does, its jobs are listed here.',
@@ -81,7 +81,7 @@ tr: {
   cmds: {git: 'git', github: 'GitHub', test: 'Test', build: 'Build', package: 'Paket kurma', script: 'Betik', files: 'Dosya komutları', web: 'Web isteği', agent: 'Başka ajanlar', other: 'Diğer'},
   dayHead: n => `${n} projede çalışıldı.`, dayLimits: n => `Kota ${n} kez bitti`, dayNoLimit: 'Hiç kota bitmedi.',
   daySw: n => n ? ` ve bu yüzden araç ya da model ${n} kez değişti.` : '.', limitsN: n => `kota ${n} kez bitti`,
-  weekHead: p => `En çok vakit alan proje: ${p}`, weekLead: (n, l) => `Bu günlerde ajanlar toplam ${n} çalıştı. ${l ? `Kota ${l} kez bitti` : 'Hiç kota bitmedi'}. Çubuk uzadıkça süre artar, kırmızı kare kotanın bittiği günü gösterir.`, weekNone: 'Bu günlerde çalışma yok.',
+  weekHead: p => `En çok vakit alan proje: ${p}`, weekLead: (n, l) => `Bu günlerde ajanlar toplam ${n} çalıştı. ${l ? `Kota ${l} kez bitti` : 'Hiç kota bitmedi'}. Çubuk uzadıkça süre artar, kırmızı çizgi kotanın bittiği günü gösterir.`, weekNone: 'Bu günlerde çalışma yok.',
   earlier: 'Önceki', later: 'Sonraki',
   jobsHead: n => n ? `${n} iş başka ajanlara verildi.` : 'Başka ajana verilen iş yok.', jobsLead: 'Bir ajanın başka bir ajana ya da kendi alt ajanlarına verdiği işler.', jobsFound: n => `Aramana ${n} iş uyuyor.`,
   search: 'İş, proje ya da model ara', all: 'Bütün ajanlar', subOnly: 'Yalnız alt ajanlar', callOnly: 'Yalnız başka ajanlar', limOnly: 'Kota bitince duranlar', older: 'Daha eski işleri göster', noMatch: 'Aramana uyan iş yok.', noJobs: 'Bu kayıtlarda hiçbir ajan bir başkasını çağırmamış. Çağırdığında işler burada listelenir.',
@@ -259,36 +259,36 @@ function draw() {
   const R = box.getBoundingClientRect(), used = [...new Set(picked.map(s => s.s))].sort((a, b) => a - b), gap = used.length > 3 ? 78 / (used.length - 1) : 42;
   const X = s => 22 + used.indexOf(s) * gap, C = s => `var(--l${color(s)})`;
   const N = picked.map((st, i) => ({st, x: X(st.s) + (st.kind == 'called' && caller(st) == st.s ? 18 : 0), y: box.querySelector(`[data-i="${i}"] .bx`).getBoundingClientRect().top - R.top + 21}));
-  let o = ''; const path = (d, c, dash) => o += `<path d="${d}" fill="none" stroke="${c}" stroke-width="8" ${dash ? 'stroke-dasharray="1 13" ' : ''}stroke-linecap="round"/>`;
+  let o = ''; const path = (d, c, dash) => o += `<path d="${d}" fill="none" stroke="${c}" stroke-width="${dash ? 2 : 6}" ${dash ? 'stroke-dasharray="2 5" ' : ''}stroke-linecap="${dash ? 'butt' : 'round'}"/>`;
   const last = new Map(); let end = new Map();
   N.forEach((n, i) => {
     const st = n.st; if (st.kind == 'called') return;
     const w = st.sw.find(crossing); let from = w && last.get(w.from.s);
-    if (from) { const bend = Math.min(44, n.y - from.y - 4); path(`M${from.x} ${from.y}V${n.y - bend}`, C(w.from.s), w.limit != null); path(`M${from.x} ${n.y - bend}C${from.x} ${n.y - bend / 3} ${n.x} ${n.y - bend / 1.5} ${n.x} ${n.y}`, C(st.s)); }
+    if (from) { const bend = Math.min(Math.abs(n.x - from.x), n.y - from.y - 4); path(`M${from.x} ${from.y}V${n.y - bend}`, C(w.from.s), w.limit != null); path(`M${from.x} ${n.y - bend}L${n.x} ${n.y}`, C(st.s)); }
     else if (from = last.get(st.s)) path(`M${from.x} ${from.y}V${n.y}`, C(st.s), from.st.kind == 'limit');
     last.set(st.s, n); end.set(st.s, n);
   });
   N.forEach((n, i) => { if (n.st.kind != 'called') return; const c = caller(n.st); if (c == null || !used.includes(c)) return; const x = X(c); if (!N.some((m, j) => j < i && m.st.s == c && m.st.kind != 'called')) return;
-    path(`M${x} ${n.y - 26}C${x} ${n.y - 10} ${n.x} ${n.y - 18} ${n.x} ${n.y}`, C(n.st.s));
-    const t = end.get(c); if (t && t.y < n.y) { path(`M${x} ${t.y}V${n.y - 26}`, C(c)); end.set(c, {x, y: n.y - 26, st: t.st}); } });
-  for (const n of N) o += n.st.kind == 'limit' ? `<rect x="${n.x - 15}" y="${n.y - 5}" width="30" height="10" rx="2" fill="var(--stop)" stroke="var(--bg)" stroke-width="3" paint-order="stroke"/>` :
-    n.st.kind == 'called' ? `<circle cx="${n.x}" cy="${n.y}" r="7" fill="${C(n.st.s)}" stroke="var(--bg)" stroke-width="3"/>` : `<circle cx="${n.x}" cy="${n.y}" r="9" fill="var(--bg)" stroke="var(--ink)" stroke-width="4"/>`;
+    path(`M${x} ${n.y - 30}L${n.x} ${n.y}`, C(n.st.s));
+    const t = end.get(c); if (t && t.y < n.y) { path(`M${x} ${t.y}V${n.y - 30}`, C(c)); end.set(c, {x, y: n.y - 30, st: t.st}); } });
+  for (const n of N) o += n.st.kind == 'limit' ? `<rect x="${n.x - 12}" y="${n.y - 3}" width="24" height="6" fill="var(--stop)" stroke="var(--bg)" stroke-width="4" paint-order="stroke"/>` :
+    n.st.kind == 'called' ? `<circle cx="${n.x}" cy="${n.y}" r="5" fill="${C(n.st.s)}"/>` : `<circle cx="${n.x}" cy="${n.y}" r="7" fill="var(--bg)" stroke="${C(n.st.s)}" stroke-width="3"/>`;
   svg.innerHTML = o;
 }
-/* The day as one horizontal map beside the headline: a red stop where a limit was reached, a curve where another tool took over. */
+/* The day as one horizontal map beside the headline: a red stop where a limit was reached, a diagonal where another tool took over, a thin line where nothing ran. */
 function strip() {
   const svg = $('strip'), main = picked; svg.toggleAttribute('hidden', page != 'project' || !main.length); if (page != 'project' || !main.length) return;
   const w = svg.clientWidth, ss = [...new Set(main.map(s => s.s))].sort((a, b) => a - b), Y = s => 41 + ss.indexOf(s) * 66, h = 41 + (ss.length - 1) * 66 + 46;
   const a = Math.max(day, main[0].b), b = Math.min(plus(day, 1), Math.max(...main.map(s => s.e))), X = t => 12 + Math.min(1, Math.max(0, (t - a) / Math.max(1, b - a))) * (w - 24);
   let o = '', last = new Map(), marks = '', right = -99; svg.setAttribute('height', h); svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
-  const path = (d, s, dash) => `<path d="${d}" fill="none" stroke="var(--l${color(s)})" stroke-width="12" stroke-linecap="round" ${dash ? 'stroke-dasharray="1 18" opacity=".75"' : ''}/>`;
-  for (const s of ss) o += `<text x="6" y="${Y(s) - 23}">${esc(src(s))}</text>`;
-  for (const st of main) { const y = Y(st.s), x = X(st.b); if (st.kind == 'called') { o += `<path d="M${x} ${y}H${Math.max(X(st.e), x + 1)}" stroke="var(--l${color(st.s)})" stroke-width="6" stroke-linecap="round"/>`; continue; }
+  const path = (d, s) => `<path d="${d}" fill="none" stroke="var(--l${color(s)})" stroke-width="6" stroke-linecap="round"/>`, idle = (x1, x2, y) => `<path d="M${x1} ${y}H${x2}" stroke="var(--mute)"/>`;
+  for (const s of ss) o += `<text x="5" y="${Y(s) - 20}">${esc(src(s))}</text>`;
+  for (const st of main) { const y = Y(st.s), x = X(st.b); if (st.kind == 'called') { o += `<path d="M${x} ${y}H${Math.max(X(st.e), x + 1)}" stroke="var(--l${color(st.s)})" stroke-width="3"/>`; continue; }
     const sw = st.sw.find(crossing), f = sw && last.get(sw.from.s);
-    if (f) { const y0 = Y(sw.from.s), c = Math.max(26, x - f.x); o += path(`M${f.x} ${y0}C${f.x + c / 2} ${y0} ${x - c / 2} ${y} ${x} ${y}`, st.s); }
-    else if (last.has(st.s)) o += path(`M${last.get(st.s).x} ${y}H${x}`, st.s, last.get(st.s).stop);
-    if (st.kind == 'limit') { if (marks.includes(`data-l="${st.s}|${Math.round(x / 8)}"`)) continue; marks += `<g data-l="${st.s}|${Math.round(x / 8)}"/>`; marks += `<rect x="${x - 5}" y="${y - 17}" width="10" height="34" rx="2" fill="#ff4b4b" stroke="var(--band)" stroke-width="3" paint-order="stroke"/>`; last.set(st.s, {x, stop: true}); }
-    else { const e = X(st.e); o += path(`M${x} ${y}H${Math.max(e, x + 1)}`, st.s); marks += `<circle cx="${x}" cy="${y}" r="7" fill="#fff" stroke="var(--band)" stroke-width="3"/>`; last.set(st.s, {x: Math.max(e, x + 1)}); }
+    if (f) { const y0 = Y(sw.from.s), x0 = Math.max(f.x, x - Math.abs(y - y0)); o = idle(f.x, x0, y0) + o + path(`M${x0} ${y0}L${x} ${y}`, st.s); }
+    else if (last.has(st.s)) o = idle(last.get(st.s).x, x, y) + o;
+    if (st.kind == 'limit') { if (marks.includes(`data-l="${st.s}|${Math.round(x / 8)}"`)) continue; marks += `<g data-l="${st.s}|${Math.round(x / 8)}"/>`; marks += `<rect x="${x - 3}" y="${y - 13}" width="6" height="26" fill="var(--stop)" stroke="var(--bg)" stroke-width="4" paint-order="stroke"/>`; last.set(st.s, {x}); }
+    else { const e = X(st.e); o += path(`M${x} ${y}H${Math.max(e, x + 1)}`, st.s); marks += `<circle cx="${x}" cy="${y}" r="6" fill="var(--bg)" stroke="var(--l${color(st.s)})" stroke-width="3"/>`; last.set(st.s, {x: Math.max(e, x + 1)}); }
   }
   const hot = main.filter(s => s.kind == 'limit' || s.sw.some(x => x.limit != null)), ends = [a, b];
   for (const t of [...hot.filter(s => s.kind == 'limit').map(s => s.b), ...ends]) { const x = Math.min(w - 22, Math.max(22, X(t))); if (marks.includes(`data-x="`) && [...marks.matchAll(/data-x="([\d.]+)"/g)].some(m => Math.abs(m[1] - x) < 52)) continue; marks += `<text data-x="${x}" x="${x}" y="${h - 8}" text-anchor="middle">${clock(t)}</text>`; }
@@ -341,9 +341,9 @@ const VIEWS = {
 project() {
   picked = stations(project, day); const [h, l] = story(picked);
   $('proj').innerHTML = ORDER.map(p => `<button data-p="${p}" aria-pressed="${p == project}">${esc(pname(p))}</button>`).join(''); $('proj').setAttribute('aria-label', W.projects); dayChips(t => D.has.has(project + '|' + t));
-  $('kick').textContent = `${pname(project)}, ${date(day)}`; $('head').innerHTML = h.split(/(?<=\.) /).map(x => `<span>${esc(x)}</span>`).join(' '); $('lead').textContent = l;
+  $('head').innerHTML = h.split(/(?<=\.) /).map(x => `<span>${esc(x)}</span>`).join(' '); $('lead').textContent = l;
   const ss = [...new Set(picked.map(s => s.s))].sort((a, b) => a - b);
-  $('view').innerHTML = picked.length ? key(ss) + `<div id="line" style="--w:${Math.max(62, 44 + (ss.length - 1) * (ss.length > 3 ? 26 : 42))}px"><svg aria-hidden="true"></svg>` + picked.map((s, i) => {
+  $('view').innerHTML = picked.length ? `<div id="line" style="--w:${Math.max(62, 44 + (ss.length - 1) * (ss.length > 3 ? 26 : 42))}px"><svg aria-hidden="true"></svg>` + picked.map((s, i) => {
     const w = s.sw[0]; let title, lines = [];
     if (s.kind == 'limit') { title = (s.l.window == 'model' ? W.modelLimitRow : W.limitRow)(src(s.s)); lines = [limitText(s.l)]; }
     else { title = s.kind == 'called' ? W.called(src(s.s)) : src(s.s); const j = jobs(s.runs);
@@ -356,11 +356,11 @@ project() {
 },
 day() {
   const rows = ORDER.map(p => [p, D.has.has(p + '|' + day) ? stations(p, day) : []]).filter(r => r[1].length), lim = rows.flatMap(r => r[1]).filter(s => s.kind == 'limit').length, sw = rows.flatMap(r => r[1]).flatMap(s => s.sw).filter(w => w.limit != null && w.t >= day).length;
-  dayChips(t => D.has.has(t)); $('kick').textContent = date(day); $('head').textContent = rows.length ? W.dayHead(rows.length) : W.empty; $('lead').textContent = rows.length ? lim ? W.dayLimits(lim) + W.daySw(sw) : W.dayNoLimit : '';
+  dayChips(t => D.has.has(t)); $('head').textContent = rows.length ? W.dayHead(rows.length) : W.empty; $('lead').textContent = rows.length ? lim ? W.dayLimits(lim) + W.daySw(sw) : W.dayNoLimit : '';
   const all = rows.flatMap(r => r[1]), end = plus(day, 1), H = 36e5, a = Math.max(day, Math.floor(Math.min(...all.map(s => s.b)) / H) * H), b = Math.min(end, Math.ceil(Math.max(...all.map(s => s.e)) / H) * H), at = t => Math.min(100, Math.max(0, (t - a) / (b - a) * 100));
   $('view').innerHTML = rows.length ? key([...new Set(all.map(s => s.s))].sort((x, y) => x - y)) + `<div class="hrs" aria-hidden="true"><span><i>${clock(a)}</i><i>${clock((a + b) / 2)}</i><i>${clock(b)}</i></span></div>` + rows.map(([p, l]) => {
     const m = new Map(); for (const s of l) for (const r of s.runs) add(m, r.s, r.d); const n = l.filter(s => s.kind == 'limit').length;
-    return `<button class="pr" data-p="${p}" data-d="${day}"><h2>${esc(pname(p))}</h2><span class="mini" aria-hidden="true">${l.filter(s => s.kind != 'limit').map(s => `<i class="b${color(s.s)}" style="left:min(${at(s.b)}%,100% - 8px);width:${at(s.e) - at(s.b)}%;${s.kind == 'called' ? 'height:6px;top:15px' : ''}"></i>`).join('')}${l.filter(s => s.kind == 'limit').map(s => `<u style="left:${at(s.b)}%"></u>`).join('')}</span><em aria-hidden="true">›</em><p>${top(m).map(([s, t]) => esc(src(s)) + ' ' + known(t)).join(', ')}${n ? `${m.size ? ', ' : ''}<b>${W.limitsN(n)}</b>` : ''}</p></button>`;
+    return `<button class="pr" data-p="${p}" data-d="${day}"><h2>${esc(pname(p))}</h2><span class="mini" aria-hidden="true">${l.filter(s => s.kind != 'limit').map(s => `<i class="b${color(s.s)}" style="left:min(${at(s.b)}%,100% - 8px);width:${at(s.e) - at(s.b)}%;${s.kind == 'called' ? 'height:6px;top:15px' : ''}"></i>`).join('')}${l.filter(s => s.kind == 'limit').map(s => `<u style="left:${at(s.b)}%"></u>`).join('')}</span><p>${top(m).map(([s, t]) => esc(src(s)) + ' ' + known(t)).join(', ')}${n ? `${m.size ? ', ' : ''}<b>${W.limitsN(n)}</b>` : ''}</p></button>`;
   }).join('') : `<p class="none">${W.empty}</p>`;
 },
 week() {
@@ -393,7 +393,7 @@ function render() {
   $('own').textContent = W.own;
   $('from').innerHTML = own ? `${esc(W.yours(count(D.runs.length), D.days ?? DAYS.length))} <button id="back">${W.back}</button>` : W.sample;
   document.querySelectorAll('#nav button').forEach((b, i) => { b.textContent = W.screens[i]; b.dataset.e == page ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'); });
-  $('proj').hidden = page != 'project'; $('days').hidden = page != 'project' && page != 'day'; $('find').hidden = page != 'jobs'; $('strip').toggleAttribute('hidden', page != 'project'); $('side').hidden = page == 'day' || page == 'week'; $('main').classList.toggle('one', page == 'day' || page == 'week');
+  $('proj').hidden = page != 'project'; $('days').hidden = page != 'project' && page != 'day'; $('find').hidden = page != 'jobs'; $('kick').hidden = page != 'week' && !(page == 'jobs' && own); $('strip').toggleAttribute('hidden', page != 'project'); $('side').hidden = page == 'day' || page == 'week'; $('main').classList.toggle('one', page == 'day' || page == 'week');
   $('q').placeholder = W.search; $('q').setAttribute('aria-label', W.search); const f = $('flt').value; $('flt').setAttribute('aria-label', W.all); $('flt').innerHTML = [['', W.all], ['call', W.callOnly], ['sub', W.subOnly], ['lim', W.limOnly]].map(([v, t]) => `<option value="${v}">${t}</option>`).join(''); $('flt').value = f;
   $('view').innerHTML = $('side').innerHTML = ''; VIEWS[page]();
   const known = D.runs.filter(r => D.projects[r.p] != null).length, mk = D.runs.filter(r => r.model).length;

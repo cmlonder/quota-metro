@@ -23,8 +23,8 @@ def js(value):
 
 
 def font(part, unicode_range):
-    data = base64.b64encode((ROOT / f"page/fonts/cabin-{part}.woff2").read_bytes()).decode()
-    return ("@font-face{font-family:Cabin;font-weight:400 700;font-display:swap;"
+    data = base64.b64encode((ROOT / f"page/fonts/{part}.woff2").read_bytes()).decode()
+    return ("@font-face{font-family:'Libre Franklin';font-weight:400 700;font-display:swap;"
             f"src:url(data:font/woff2;base64,{data}) format('woff2');unicode-range:{unicode_range}}}")
 
 

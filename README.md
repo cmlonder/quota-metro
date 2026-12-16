@@ -69,7 +69,7 @@ All test records are invented. Do not add real ones.
 
 ## Credits and license
 
-MIT, see [LICENSE](LICENSE). The page uses the Cabin typeface under the SIL Open Font License
+MIT, see [LICENSE](LICENSE). The page uses the Libre Franklin typeface under the SIL Open Font License
 ([page/fonts/OFL.txt](page/fonts/OFL.txt)).
 
 An independent project. It is not affiliated with, or endorsed by, Anthropic or OpenAI. Claude Code and Codex are
