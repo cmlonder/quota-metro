@@ -130,7 +130,7 @@ return class {
     const C = this.C, k = this.cam.z, p = (x, y, z) => this.pt(s, x, y, z), y = this.Y(s, i), g = this.g, T = this.T, base = g.globalAlpha, off = this.mark != null && this.mark !== l.id; if (off) g.globalAlpha = base * .28;
     const on = this.mark === l.id || this.hover && this.hover.lane === l, main = l.segs.filter(x => x.kind == 'main'), first = this.X(s, l.segs[0] ? Math.min(...l.segs.map(x => x.b)) : l.stops[0]), last = this.X(s, Math.max(...l.segs.map(x => x.e), ...l.stops));
     if (on && s.u > .6) this.poly([p(3, y - gap * .62), p(s.W - 3, y - gap * .62), p(s.W - 3, y + gap * .38), p(3, y + gap * .38)], css(C.bg, .85));
-    if (names) { const px = clamp(13.5 * k, 13, 16), room = (s.W - 22) * k * XX; g.font = `600 ${px}px "Libre Franklin",sans-serif`; const q = p(Math.max(4, Math.min(first, s.W - 26 - g.measureText(l.name).width / k / XX)), y); g.globalAlpha *= open; this.words(l.name, [q[0] + 5 * k, q[1] - 18.5 * k], px, css(on ? C.ink : mix(C.ink, C.mute, .55)), {bold: on, max: room}); g.globalAlpha = off ? base * .28 : base; }
+    if (names) { const px = clamp(13.5 * k, 13, 16), room = Math.min(260, (s.W - 22) * k * XX); g.font = `600 ${px}px "Libre Franklin",sans-serif`; const q = p(Math.max(4, Math.min(first, s.W - 26 - Math.min(room, g.measureText(l.name).width) / k / XX)), y); g.globalAlpha *= open; this.words(l.name, [q[0] + 5 * k, q[1] - 18.5 * k], px, css(on ? C.ink : mix(C.ink, C.mute, .55)), {bold: on, max: room}); g.globalAlpha = off ? base * .28 : base; }
     /* rails and sleepers */
     if (s.u > .5 && k > .5) for (let x = first; x <= last; x += 7) this.line(p(x, y - 3.4), p(x, y + 3.4), css(C.mute, .28 * open), Math.max(.7, 1.2 * k));
     this.line(p(first, y), p(last, y), css(C.mute, .55), 1);

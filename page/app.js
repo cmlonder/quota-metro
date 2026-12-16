@@ -321,7 +321,7 @@ const caller = st => { const r = st.runs.find(r => r.caller != null); return r ?
 const key = ss => O ? O.key(ss.map(s => D.sources[s].id)) : `<div class="key">${ss.map(s => `<span><i class="b${color(s)}"></i>${esc(src(s))}</span>`).join('')}</div>`;
 
 function details(st) {
-  const rs = st.runs, d = [], job = rs.length ? jobs(rs) : [], sub = jobs(st.subs), cm = commands([...rs, ...st.subs]), max = cm.length ? cm[0][1] : 1;
+  const rs = st.runs, d = [], job = rs.length ? jobs(rs) : [], sub = jobs(st.subs), cm = commands([...rs, ...st.subs]), max = cm.length ? cm[0][1] : 1, body = O && O.body && O.body(rs, esc, clock);
   if (st.kind == 'limit') return `<h2>${esc((st.l.window == 'model' ? W.modelLimitRow : W.limitRow)(src(st.s)))}</h2><p>${esc(pname(st.p))}</p><p class="note">${esc(W.stopped(clock(st.b), limitText(st.l)))}</p>`;
   const spent = rs.reduce((a, r) => a + (r.tokens || 0), 0) + st.subs.reduce((a, r) => a + (r.tokens || 0), 0), known = rs.some(r => r.end != null);
   const li = (a, n) => `<ul>${a.slice(0, n).map(([t, c]) => `<li>${esc(t)}${c > 1 ? ` <b>×${c}</b>` : ''}</li>`).join('')}${a.length > n ? `<li>${W.more(a.length - n)}</li>` : ''}</ul>`;
@@ -332,8 +332,8 @@ function details(st) {
   ${by != null ? `<p class="note q">${esc(W.calledBy(src(by)))}</p>` : ''}
   ${st.sw.length ? `<h3>${W.why}</h3>` + st.sw.map(w => { const [a, b] = swName(w), l = D.limits[w.limit];
     return `<p class="note ${l ? '' : 'q'}"><b>${esc(W.switched(a, b))}.</b> ${esc(l ? W.evidence(crossing(w) ? src(l.s) : mname(w.from.model), when(l.t, w.t)) + (l.resets ? ' ' + cap(limitText(l)) + '.' : '') : w.note || W.noEvidence)}</p>`; }).join('') : ''}
-  <h3>${W.work}</h3>${job.length ? li(job, 8) : `<p>${rs[0] && rs[0].note ? esc(rs[0].note) : D.summaries ? W.noName : W.noSummary}</p>`}
-  ${st.subs.length ? `<h3>${W.subs}</h3><p>${W.sub(st.subs.length)}, ${esc(join(models(st.subs)))}</p>${sub.length ? li(sub, 6) : ''}` : ''}
+  <h3>${W.work}</h3>${body || (job.length ? li(job, 8) : `<p>${rs[0] && rs[0].note ? esc(rs[0].note) : D.summaries ? W.noName : W.noSummary}</p>`)}
+  ${st.subs.length ? `<h3>${W.subs}</h3><p>${W.sub(st.subs.length)}, ${esc(join(models(st.subs)))}</p>${O && O.body && O.body(st.subs, esc, clock) || (sub.length ? li(sub, 6) : '')}` : ''}
   ${cm.length ? `<h3>${W.commands}</h3><div class="bars">${cm.slice(0, 8).map(([k, n]) => `<span>${W.cmds[k]}</span><u><i class="b${color(st.s)}" style="width:${Math.max(3, n / max * 100)}%"></i></u><b>${count(n)}</b>`).join('')}</div>` : ''}
   <h3>${W.result}</h3><p>${out.size ? cap(join(top(out).map(([k, n]) => (rs.length > 1 ? count(n) + ' ' : '') + W.outcomes[k]))) + '.' : W.noEnd}</p>`;
 }
@@ -399,7 +399,7 @@ jobs() {
   const q = $('q').value.toLocaleLowerCase(loc()).trim(), f = $('flt').value, rows = [], last = new Map();
   const every = D.runs.filter(r => r.kind != 'main');
   for (const r of every) { const k = [r.p, r.s, r.kind, r.caller, r.outcome == 'limit'].join('|'), c = last.get(k); if (c && r.b <= c.e + 30 * 60e3 && midnight(r.b) == midnight(c.b)) { c.runs.push(r); c.e = Math.max(c.e, r.e); } else { const s = {kind: r.kind, s: r.s, p: r.p, b: r.b, e: r.e, runs: [r], subs: [], sw: []}; last.set(k, s); rows.push(s); } }
-  const hit = rows.reverse().filter(s => (!f || (f == 'sub' ? s.kind == 'subagent' : f == 'call' ? s.kind == 'called' : s.runs.some(r => r.outcome == 'limit'))) && (!q || [pname(s.p), src(s.s), ...models(s.runs), ...jobs(s.runs).map(x => x[0])].join(' ').toLocaleLowerCase(loc()).includes(q)));
+  const hit = rows.reverse().filter(s => (!f || (f == 'sub' ? s.kind == 'subagent' : f == 'call' ? s.kind == 'called' : s.runs.some(r => r.outcome == 'limit'))) && (!q || [pname(s.p), src(s.s), ...models(s.runs), ...jobs(s.runs).map(x => x[0]), ...(O && O.text ? s.runs.map(O.text) : [])].join(' ').toLocaleLowerCase(loc()).includes(q)));
   picked = hit; const n = hit.reduce((a, s) => a + s.runs.length, 0);
   $('kick').textContent = own ? `${fmt({day: 'numeric', month: 'long'}, D.from)} – ${fmt({day: 'numeric', month: 'long'}, D.to)}` : ''; $('head').textContent = W.jobsHead(every.length); $('lead').textContent = (q || f) ? W.jobsFound(n) : W.jobsLead;
   let d0 = 0; $('view').innerHTML = hit.slice(0, shown).map((s, i) => { const d = midnight(s.b), head = d != d0; d0 = d; const j = jobs(s.runs), m = join(models(s.runs)), who = s.kind == 'subagent' ? W.subRun + ', ' + src(s.s) : src(s.s);

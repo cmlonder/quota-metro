@@ -40,6 +40,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:20px 64px;align-
 .lim b,.lim time{color:var(--stop)}.why{color:var(--ink)!important}
 .side h2{font-size:20px;line-height:1.25}.side h2+p{color:var(--mute)}.side dl{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:16px}.side dt{font-size:14px;color:var(--mute)}
 .side h3,.dlg h3{font-size:16px}.side h3{margin:24px 0 4px}.side li{padding:3px 0}.note{margin-top:4px}.note b{display:block;font-weight:400;color:var(--mute)}
+.work{border-top:1px solid var(--line)}.work summary{padding:10px 0;min-height:44px;cursor:pointer;font-weight:600;overflow-wrap:anywhere}.work h4{font-size:15px;font-weight:400;color:var(--mute);margin:4px 0 2px}.work .txt{white-space:pre-line;overflow-wrap:anywhere;margin-bottom:12px}
 .bars{display:grid;grid-template-columns:auto minmax(40px,1fr) auto;gap:5px 12px;align-items:center;font-size:15px}.bars i{display:block;height:6px}.bars u{height:6px}.bars b{text-align:end;font-weight:400}
 .veil{position:fixed;inset:0;background:#0008;opacity:0;pointer-events:none;transition:opacity .2s;z-index:8}
 
@@ -237,7 +238,7 @@ return class {
     const C = this.C, k = this.cam.z, p = (x, y, z) => this.pt(s, x, y, z), y = this.Y(s, i), g = this.g, T = this.T, base = g.globalAlpha, off = this.mark != null && this.mark !== l.id; if (off) g.globalAlpha = base * .28;
     const on = this.mark === l.id || this.hover && this.hover.lane === l, main = l.segs.filter(x => x.kind == 'main'), first = this.X(s, l.segs[0] ? Math.min(...l.segs.map(x => x.b)) : l.stops[0]), last = this.X(s, Math.max(...l.segs.map(x => x.e), ...l.stops));
     if (on && s.u > .6) this.poly([p(3, y - gap * .62), p(s.W - 3, y - gap * .62), p(s.W - 3, y + gap * .38), p(3, y + gap * .38)], css(C.bg, .85));
-    if (names) { const px = clamp(13.5 * k, 13, 16), room = (s.W - 22) * k * XX; g.font = `600 ${px}px "Libre Franklin",sans-serif`; const q = p(Math.max(4, Math.min(first, s.W - 26 - g.measureText(l.name).width / k / XX)), y); g.globalAlpha *= open; this.words(l.name, [q[0] + 5 * k, q[1] - 18.5 * k], px, css(on ? C.ink : mix(C.ink, C.mute, .55)), {bold: on, max: room}); g.globalAlpha = off ? base * .28 : base; }
+    if (names) { const px = clamp(13.5 * k, 13, 16), room = Math.min(260, (s.W - 22) * k * XX); g.font = `600 ${px}px "Libre Franklin",sans-serif`; const q = p(Math.max(4, Math.min(first, s.W - 26 - Math.min(room, g.measureText(l.name).width) / k / XX)), y); g.globalAlpha *= open; this.words(l.name, [q[0] + 5 * k, q[1] - 18.5 * k], px, css(on ? C.ink : mix(C.ink, C.mute, .55)), {bold: on, max: room}); g.globalAlpha = off ? base * .28 : base; }
     /* rails and sleepers */
     if (s.u > .5 && k > .5) for (let x = first; x <= last; x += 7) this.line(p(x, y - 3.4), p(x, y + 3.4), css(C.mute, .28 * open), Math.max(.7, 1.2 * k));
     this.line(p(first, y), p(last, y), css(C.mute, .55), 1);
@@ -584,7 +585,7 @@ const caller = st => { const r = st.runs.find(r => r.caller != null); return r ?
 const key = ss => O ? O.key(ss.map(s => D.sources[s].id)) : `<div class="key">${ss.map(s => `<span><i class="b${color(s)}"></i>${esc(src(s))}</span>`).join('')}</div>`;
 
 function details(st) {
-  const rs = st.runs, d = [], job = rs.length ? jobs(rs) : [], sub = jobs(st.subs), cm = commands([...rs, ...st.subs]), max = cm.length ? cm[0][1] : 1;
+  const rs = st.runs, d = [], job = rs.length ? jobs(rs) : [], sub = jobs(st.subs), cm = commands([...rs, ...st.subs]), max = cm.length ? cm[0][1] : 1, body = O && O.body && O.body(rs, esc, clock);
   if (st.kind == 'limit') return `<h2>${esc((st.l.window == 'model' ? W.modelLimitRow : W.limitRow)(src(st.s)))}</h2><p>${esc(pname(st.p))}</p><p class="note">${esc(W.stopped(clock(st.b), limitText(st.l)))}</p>`;
   const spent = rs.reduce((a, r) => a + (r.tokens || 0), 0) + st.subs.reduce((a, r) => a + (r.tokens || 0), 0), known = rs.some(r => r.end != null);
   const li = (a, n) => `<ul>${a.slice(0, n).map(([t, c]) => `<li>${esc(t)}${c > 1 ? ` <b>×${c}</b>` : ''}</li>`).join('')}${a.length > n ? `<li>${W.more(a.length - n)}</li>` : ''}</ul>`;
@@ -595,8 +596,8 @@ function details(st) {
   ${by != null ? `<p class="note q">${esc(W.calledBy(src(by)))}</p>` : ''}
   ${st.sw.length ? `<h3>${W.why}</h3>` + st.sw.map(w => { const [a, b] = swName(w), l = D.limits[w.limit];
     return `<p class="note ${l ? '' : 'q'}"><b>${esc(W.switched(a, b))}.</b> ${esc(l ? W.evidence(crossing(w) ? src(l.s) : mname(w.from.model), when(l.t, w.t)) + (l.resets ? ' ' + cap(limitText(l)) + '.' : '') : w.note || W.noEvidence)}</p>`; }).join('') : ''}
-  <h3>${W.work}</h3>${job.length ? li(job, 8) : `<p>${rs[0] && rs[0].note ? esc(rs[0].note) : D.summaries ? W.noName : W.noSummary}</p>`}
-  ${st.subs.length ? `<h3>${W.subs}</h3><p>${W.sub(st.subs.length)}, ${esc(join(models(st.subs)))}</p>${sub.length ? li(sub, 6) : ''}` : ''}
+  <h3>${W.work}</h3>${body || (job.length ? li(job, 8) : `<p>${rs[0] && rs[0].note ? esc(rs[0].note) : D.summaries ? W.noName : W.noSummary}</p>`)}
+  ${st.subs.length ? `<h3>${W.subs}</h3><p>${W.sub(st.subs.length)}, ${esc(join(models(st.subs)))}</p>${O && O.body && O.body(st.subs, esc, clock) || (sub.length ? li(sub, 6) : '')}` : ''}
   ${cm.length ? `<h3>${W.commands}</h3><div class="bars">${cm.slice(0, 8).map(([k, n]) => `<span>${W.cmds[k]}</span><u><i class="b${color(st.s)}" style="width:${Math.max(3, n / max * 100)}%"></i></u><b>${count(n)}</b>`).join('')}</div>` : ''}
   <h3>${W.result}</h3><p>${out.size ? cap(join(top(out).map(([k, n]) => (rs.length > 1 ? count(n) + ' ' : '') + W.outcomes[k]))) + '.' : W.noEnd}</p>`;
 }
@@ -662,7 +663,7 @@ jobs() {
   const q = $('q').value.toLocaleLowerCase(loc()).trim(), f = $('flt').value, rows = [], last = new Map();
   const every = D.runs.filter(r => r.kind != 'main');
   for (const r of every) { const k = [r.p, r.s, r.kind, r.caller, r.outcome == 'limit'].join('|'), c = last.get(k); if (c && r.b <= c.e + 30 * 60e3 && midnight(r.b) == midnight(c.b)) { c.runs.push(r); c.e = Math.max(c.e, r.e); } else { const s = {kind: r.kind, s: r.s, p: r.p, b: r.b, e: r.e, runs: [r], subs: [], sw: []}; last.set(k, s); rows.push(s); } }
-  const hit = rows.reverse().filter(s => (!f || (f == 'sub' ? s.kind == 'subagent' : f == 'call' ? s.kind == 'called' : s.runs.some(r => r.outcome == 'limit'))) && (!q || [pname(s.p), src(s.s), ...models(s.runs), ...jobs(s.runs).map(x => x[0])].join(' ').toLocaleLowerCase(loc()).includes(q)));
+  const hit = rows.reverse().filter(s => (!f || (f == 'sub' ? s.kind == 'subagent' : f == 'call' ? s.kind == 'called' : s.runs.some(r => r.outcome == 'limit'))) && (!q || [pname(s.p), src(s.s), ...models(s.runs), ...jobs(s.runs).map(x => x[0]), ...(O && O.text ? s.runs.map(O.text) : [])].join(' ').toLocaleLowerCase(loc()).includes(q)));
   picked = hit; const n = hit.reduce((a, s) => a + s.runs.length, 0);
   $('kick').textContent = own ? `${fmt({day: 'numeric', month: 'long'}, D.from)} – ${fmt({day: 'numeric', month: 'long'}, D.to)}` : ''; $('head').textContent = W.jobsHead(every.length); $('lead').textContent = (q || f) ? W.jobsFound(n) : W.jobsLead;
   let d0 = 0; $('view').innerHTML = hit.slice(0, shown).map((s, i) => { const d = midnight(s.b), head = d != d0; d0 = d; const j = jobs(s.runs), m = join(models(s.runs)), who = s.kind == 'subagent' ? W.subRun + ', ' + src(s.s) : src(s.s);
