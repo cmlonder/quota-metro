@@ -41,6 +41,7 @@ A run is a stretch of work by one model in one session and project. A gap of mor
 | `id` | string | `r1`, `r2`, in order of start |
 | `project` | string | project `id` |
 | `source` | string | source `id` |
+| `thread` | string or null | `t1`, `t2`: runs of one session share it. It is a running number, not the session's own id. Files made before this field existed still open |
 | `model` | string or null | as written in the record; null when it is missing or looks like a key or an address |
 | `start` | time | |
 | `end` | time or null | at most 31 days after `start` |

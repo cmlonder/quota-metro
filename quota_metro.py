@@ -1,4 +1,4 @@
-"""Build an Quota Metro file from local Claude Code and Codex session records."""
+"""Build a Quota Metro file from local Claude Code and Codex session records."""
 
 import argparse
 from bisect import bisect_left, bisect_right
@@ -1299,8 +1299,10 @@ def collect(home, now, days=8, hide_projects=False, summaries=False, env=None):
     project_ids = {folder: f"p{index}" for index, folder in enumerate(project_order, 1)}
     names = ctx.projects.names(project_order, hide_projects)
     cleaner = SummaryCleaner(ctx.projects, folders, hide_projects, get_username()) if summaries else None
+    threads = {}
     for index, run in enumerate(runs, 1):
         run.id = f"r{index}"
+        threads.setdefault((run.source, run.session), f"t{len(threads) + 1}")
     coverage = []
     for source in SOURCES:
         checked = ctx.coverage[source.id]
@@ -1318,6 +1320,7 @@ def collect(home, now, days=8, hide_projects=False, summaries=False, env=None):
         "projects": [{"id": project_ids[folder], "name": names[folder]} for folder in project_order],
         "runs": [
             {"id": run.id, "project": project_ids[run.project], "source": run.source, "model": run.model,
+             "thread": threads[run.source, run.session],
              "start": iso(run.start), "end": iso(run.end), "kind": run.kind,
              "caller": run.caller.id if run.caller else None, "headless": run.headless, "tokens": run.tokens,
              "tools": run.tools, "commands": dict(run.commands), "outcome": run.outcome,
@@ -1347,7 +1350,7 @@ def output_identity(path):
                 return info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns
         except (ValueError, RecursionError):
             pass
-    raise ValueError(f"Refusing to overwrite {path}. The existing file is not an Quota Metro file.")
+    raise ValueError(f"Refusing to overwrite {path}. The existing file is not a Quota Metro file.")
 
 
 def write_output(path, data):

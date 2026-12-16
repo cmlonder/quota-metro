@@ -10,7 +10,7 @@ when the limit ran out?**
 
 ## Use it
 
-You need Python 3.9 or newer. There is nothing to install.
+You need Python 3.9 or newer. There is nothing to install. The tests run on Linux, Windows and macOS.
 
 ```bash
 python3 quota_metro.py
@@ -26,15 +26,22 @@ drop the file on the page. (`python3 build.py` makes `dist/index.html`.)
 | `--summaries` | adds short job names; off by default |
 | `--output FILE` | where to write |
 
-Four screens, each for one question. **Project**: what happened here on this day? **Day**: who ran where?
-**Week**: where did the time go? **Jobs**: what did one agent hand to another? English and Turkish.
+Five screens, each for one question. **Project**: what happened here on this day? **Map**: who is at work in every
+project? **Day**: who ran where? **Week**: where did the time go? **Jobs**: what did one agent hand to another?
+English and Turkish.
+
+On the project and map screens every thread (one session, with the subagents and jobs it started) is a track with its
+own train. Play the day back, drag the clock, zoom in, press a train to open that thread's own line from its first
+station to its last.
+
+![The map: every project is a platform and every thread is a track](docs/map.png)
 
 ## Privacy
 
 - The reader runs on your computer and opens no network connection. It only reads your records and writes one file.
 - The page reads that file inside your browser. `dist/index.html` carries a content security policy that forbids every
   network request.
-- The file holds: project folder names, model names, times, token counts, counts of shell commands by kind, and limits.
+- The file holds: project folder names, model names, times, a running number for each session, token counts, counts of shell commands by kind, and limits.
 - The file does not hold: prompts, answers, code, file contents, commands, full paths, session ids or account names.
 - With `--summaries` it also holds short job names taken from session titles, first prompts and tool descriptions.
   Keys, tokens, e-mail addresses and home paths are removed by pattern. Patterns can miss things, so look through the

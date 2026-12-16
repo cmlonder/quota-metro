@@ -1,13 +1,15 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><!--CSP--><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quota Metro</title>
-<meta name="claude:search" content="A metro map of coding agent history for people who use Claude Code and Codex. Each station is a stretch of work; when a usage limit is reached the line stops and crosses to the tool that took over. Opens with invented sample data, and a viewer can load a small JSON file made on their own computer. Project, day, week and jobs screens in English and Turkish.">
+<meta name="claude:search" content="A metro map of coding agent history for people who use Claude Code and Codex. Each station is a stretch of work; when a usage limit is reached the line stops and crosses to the tool that took over. Opens with invented sample data, and a viewer can load a small JSON file made on their own computer. A model railway of every project, where each thread is a track with its own train, can be played back, zoomed and clicked open. Project, map, day, week and jobs screens in English and Turkish.">
 <style>/*FONT*//*STYLE*/</style></head><body>
 <header class="band"><div>
-<div class="top"><b>Quota Metro</b><nav id="nav"><button data-e="project"></button><button data-e="day"></button><button data-e="week"></button><button data-e="jobs"></button></nav><span class="sp"></span><a class="gh" id="gh" href="https://github.com/cmlonder/quota-metro" target="_blank" rel="noopener">GitHub</a><div class="lang" role="group" aria-label="Language"><button id="en" lang="en">EN</button><button id="tr" lang="tr">TR</button></div><button class="own" id="own"></button></div>
+<div class="top"><b id="name">Quota Metro</b><nav id="nav"><button data-e="project"></button><button data-e="map"></button><button data-e="day"></button><button data-e="week"></button><button data-e="jobs"></button></nav><span class="sp"></span><a class="gh" id="gh" href="https://github.com/cmlonder/quota-metro" target="_blank" rel="noopener">GitHub</a><div class="lang" id="langs" role="group" aria-label="Language"><button id="en" lang="en">EN</button><button id="tr" lang="tr">TR</button></div><button class="own" id="own"></button></div>
 <p class="from" id="from"></p>
 <div class="chips" id="proj" role="group"></div>
-<div class="hero"><div><p class="kick" id="kick"></p><h1 id="head">Quota Metro</h1><p class="lead" id="lead"></p></div><svg id="strip" height="140" aria-hidden="true"></svg></div>
+<div class="hero"><p class="kick" id="kick"></p><h1 id="head">Quota Metro</h1><p class="lead" id="lead"></p></div>
 <div class="chips" id="days" role="group"></div>
+<div class="yard" id="yard" hidden><canvas id="scene" role="img"></canvas><div class="tip" id="tip" hidden></div></div>
+<div class="drive" id="drive" hidden><button class="btn" id="play"></button><input type="range" id="seek" step="60000"><output id="tick"></output><div class="sub"><p id="say"></p><div class="zoom"><button id="zin">+</button><button id="zout">−</button><button id="zall"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 6V2h4M12 2h4v4M16 12v4h-4M6 16H2v-4"/></svg></button></div></div></div>
 <div class="find" id="find" hidden><input id="q" type="search"><select id="flt"></select></div>
 </div></header>
 <main id="main"><section id="view"></section><aside class="side" id="side" aria-live="polite"></aside></main><div class="veil" id="veil"></div>
@@ -15,5 +17,6 @@
 <dialog id="dlg"><button class="x" id="dx">×</button><div class="dlg" id="dlgb"></div></dialog><div id="over" hidden></div>
 <script>
 /*DATA*/
+/*SCENE*/
 /*SCRIPT*/
 </script></body></html>

@@ -488,7 +488,7 @@ cd /imaginary/paper-pier && env COLOR=blue codex -m sail exec 'real'; claude --p
         fields = {
             "options": "days projectNames summaries",
             "sources": "id name", "projects": "id name",
-            "runs": "id project source model start end kind caller headless tokens tools commands outcome summary",
+            "runs": "id project thread source model start end kind caller headless tokens tools commands outcome summary",
             "limits": "source project at window resets run", "switches": "project at from to reason limit run",
             "coverage": "source files runs projectKnown modelKnown endKnown badLines found",
         }

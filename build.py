@@ -34,6 +34,7 @@ for mark, value in {
         "latin", "U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212"),
     "/*STYLE*/": text("page/style.css"),
     "/*DATA*/": f"const SAMPLE={js(json.loads(text('page/sample.json')))},SAMPLE_TR={js(json.loads(text('page/sample-tr.json')))},READER={js(text('quota_metro.py'))};",
+    "/*SCENE*/": text("page/scene.js"),
     "/*SCRIPT*/": text("page/app.js"),
 }.items():
     page = page.replace(mark, value)
