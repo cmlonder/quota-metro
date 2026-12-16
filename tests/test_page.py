@@ -37,6 +37,9 @@ class PageTest(unittest.TestCase):
         subprocess.run([sys.executable, str(ROOT / "build.py")], check=True, stdout=subprocess.DEVNULL)
         page = (ROOT / "dist/index.html").read_text(encoding="utf-8")
         self.assertIn("default-src 'none'", page)
+        link = 'href="https://github.com/cmlonder/agent-metro"'
+        self.assertEqual(page.count(link), 1)
+        page = page.replace(link, "")
         self.assertNotRegex(page, r"""(?:src|href)=["']?(?:https?:)?//""")
         self.assertFalse(re.search(r"\b(?:fetch|XMLHttpRequest|WebSocket|sendBeacon)\s*\(", page.split("const SAMPLE=")[0]))
         self.assertNotRegex((ROOT / "page/app.js").read_text(encoding="utf-8"), r"\b(?:fetch|XMLHttpRequest|WebSocket|sendBeacon)\b")
