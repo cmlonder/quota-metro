@@ -118,6 +118,8 @@ tr: {
     read: ['Tarayıcı dosyayı açamadı.', () => 'Yeniden seç. Klasör açılamaz.']},
 }};
 
+if (O) O.words(WORDS);
+
 /* ---------- reading and checking a file ---------- */
 class Bad extends Error { constructor(code, detail) { super(code); this.code = code; this.detail = detail; } }
 
@@ -243,10 +245,10 @@ function makeThreads() {
   const root = r => { const seen = new Set(); while (r.caller != null && !seen.has(r.i)) { seen.add(r.i); r = D.byId.get(r.caller); } return r; };
   for (const r of D.runs) {
     const o = root(r), k = r.p + '|' + (o.th ?? 's' + o.s); let t = at.get(k);
-    if (!t) { t = {k: TH.length, p: r.p, s: o.s, known: o.th != null, runs: [], limits: [], b: r.b, e: r.e}; at.set(k, t); TH.push(t); }
+    if (!t) { t = {k: TH.length, p: r.p, s: o.s, root: o, known: o.th != null, runs: [], limits: [], b: r.b, e: r.e}; at.set(k, t); TH.push(t); }
     t.runs.push(r); t.b = Math.min(t.b, r.b); t.e = Math.max(t.e, r.e); owner.set(r.i, t);
   }
-  const n = new Map(); for (const t of TH) { add(n, t.p); t.n = n.get(t.p); t.title = t.known && (t.runs.find(r => r.kind == 'main' && r.summary) || t.runs.find(r => r.summary && r.kind != 'subagent') || {}).summary; }
+  const n = new Map(); for (const t of TH) { add(n, t.p); t.n = n.get(t.p); t.title = t.known && (t.runs.find(r => r.kind == 'main' && r.summary) || t.root.summary && !(O && O.secret(D.projects[t.p])) && t.root || {}).summary; }
   for (const l of D.limits) { const t = owner.get(l.run); if (t && t.p == l.p) t.limits.push(l); }
   for (const t of TH) { t.to = []; t.from = []; }
   for (const w of D.switches) {
@@ -269,6 +271,7 @@ const limitText = l => [l.window && W.windows[l.window], l.resets ? W.resets(whe
 
 /* ---------- load ---------- */
 let RUNS = new Map();
+const low = p => D.projects[p] == null || !!O && O.last(D.projects[p]);
 function load(data, mine) {
   D = data; own = mine; cache = new Map(); RUNS = new Map(); byRun = new Map(); picked = []; shown = 40;
   D.runs.sort((a, b) => a.b - b.b);
@@ -285,10 +288,11 @@ function load(data, mine) {
   const all = [...has].filter(x => typeof x == 'number').sort((a, b) => b - a); DAYS = [];
   for (let t = all[0]; t >= all.at(-1) && DAYS.length < 400; t = plus(t, -1)) DAYS.push(t);
   for (const t of DAYS) for (const p of act.keys()) if (has.has(p + '|' + t)) near.add(p);
-  ORDER = top(act).filter(x => near.has(x[0])).sort((a, b) => (D.projects[a[0]] == null) - (D.projects[b[0]] == null) || b[1] - a[1]).map(x => x[0]);
+  ORDER = top(act).filter(x => near.has(x[0])).sort((a, b) => low(a[0]) - low(b[0]) || b[1] - a[1]).map(x => x[0]);
   const story = D.switches.filter(w => w.limit != null && DAYS.includes(midnight(w.t))).sort((a, b) => crossing(b) - crossing(a) || b.t - a.t)[0]
     || D.limits.filter(l => DAYS.includes(midnight(l.t))).sort((a, b) => (b.window != null) - (a.window != null) || b.t - a.t)[0];
-  project = story ? story.p : ORDER[0]; day = story ? midnight(story.t) : DAYS.find(t => has.has(project + '|' + t)); week = 0;
+  const first = O ? ORDER.find(p => D.projects[p] == O.first) : null;
+  project = first ?? (story ? story.p : ORDER[0]); day = story && first == null ? midnight(story.t) : DAYS.find(t => has.has(project + '|' + t)); week = 0;
 }
 
 /* ---------- drawing ---------- */
@@ -314,7 +318,7 @@ function draw() {
   svg.innerHTML = o;
 }
 const caller = st => { const r = st.runs.find(r => r.caller != null); return r ? D.byId.get(r.caller).s : null; };
-const key = ss => `<div class="key">${ss.map(s => `<span><i class="b${color(s)}"></i>${esc(src(s))}</span>`).join('')}</div>`;
+const key = ss => O ? O.key(ss.map(s => D.sources[s].id)) : `<div class="key">${ss.map(s => `<span><i class="b${color(s)}"></i>${esc(src(s))}</span>`).join('')}</div>`;
 
 function details(st) {
   const rs = st.runs, d = [], job = rs.length ? jobs(rs) : [], sub = jobs(st.subs), cm = commands([...rs, ...st.subs]), max = cm.length ? cm[0][1] : 1;
@@ -348,7 +352,7 @@ const dayChips = ok => { $('days').innerHTML = DAYS.map(t => `<button data-d="${
 function story(list) {
   const lim = list.filter(s => s.kind == 'limit'), main = list.filter(s => s.kind == 'main'), sent = list.filter(s => s.kind == 'called').reduce((a, s) => a + s.runs.length, 0);
   if (!list.length) return [W.empty, ''];
-  const sws = list.flatMap(s => s.sw.filter(w => w.t >= day)), hit = sws.filter(w => w.limit != null).sort((a, b) => crossing(b) - crossing(a) || b.t - a.t)[0], rest = sws.filter(w => w.limit == null).length;
+  const sws = list.flatMap(s => s.sw.filter(w => w.t >= day)), hit = sws.filter(w => w.limit != null).sort((a, b) => crossing(b) - crossing(a) || b.t - a.t)[0], rest = sws.filter(w => w.limit == null && !w.why).length;
   const tail = (sent ? W.sent(sent) : W.noneSent) + (rest ? W.otherSwitch(rest, !!hit) : '');
   if (hit) { const l = D.limits[hit.limit], [a, b] = swName(hit); return [crossing(hit) ? W.ran(a) + W.took(b) : W.modelOut(a, b), W.hit(when(l.t, day)) + W.next(b, length(hit.t - l.t)) + tail]; }
   if (lim.length) { const l = lim.at(-1), next = main.find(s => s.b > l.b); return [W.ran(src(l.s)) + (next && next.s == l.s ? W.waited : ''), W.hit(clock(l.b)) + (next ? next.s == l.s ? W.again(clock(next.b)) : '' : list.some(s => s.kind != 'limit' && s.s != l.s && s.e > l.b) ? '' : W.nothing) + tail]; }
@@ -384,7 +388,7 @@ week() {
   const ds = DAYS.slice(week * 7, week * 7 + 7).reverse(), lo = ds[0], hi = plus(ds.at(-1), 1), time = new Map(), cell = new Map(); let all = 0;
   for (const r of D.runs) { if (r.kind == 'subagent') continue; for (let t = midnight(r.b); t < r.e; t = plus(t, 1)) { if (t < lo || t >= hi) continue; const n = r.d && Math.min(r.e, plus(t, 1)) - Math.max(r.b, t), k = r.p + '|' + t; if (!cell.has(k)) cell.set(k, new Map()); add(cell.get(k), r.s, n); add(time, r.p, n); all += n; } }
   const lim = D.limits.filter(l => l.t >= lo && l.t < hi), max = Math.max(1, ...[...cell.values()].map(m => [...m.values()].reduce((a, b) => a + b, 0))), hot = new Set(lim.map(l => l.p + '|' + midnight(l.t))); for (const l of lim) add(time, l.p, 0);
-  const ps = top(time).map(x => x[0]), span = fmt({day: 'numeric', month: 'long'}, lo) + ' – ' + fmt({day: 'numeric', month: 'long'}, ds.at(-1));
+  const ps = top(time).map(x => x[0]).sort((a, b) => O ? low(a) - low(b) : 0), span = fmt({day: 'numeric', month: 'long'}, lo) + ' – ' + fmt({day: 'numeric', month: 'long'}, ds.at(-1));
   $('kick').textContent = span; $('head').textContent = ps.length ? W.weekHead(pname(ps[0])) : W.weekNone; $('lead').textContent = ps.length ? W.weekLead(known(all), lim.length) : '';
   $('view').innerHTML = (DAYS.length > 7 ? `<div class="pg"><button class="btn lt" id="wb" ${(week + 1) * 7 < DAYS.length ? '' : 'disabled'}>${W.earlier}</button><button class="btn lt" id="wf" ${week ? '' : 'disabled'}>${W.later}</button></div>` : '') +
   (ps.length ? key([...new Set([...cell.values()].flatMap(m => [...m.keys()]))].sort((a, b) => a - b)) + `<table><thead><tr><th></th>${ds.map(t => `<th>${fmt({weekday: 'short'}, t)}<br>${new Date(t).getDate()}</th>`).join('')}</tr></thead><tbody>${ps.map(p => `<tr><th>${esc(pname(p))}</th>${ds.map(t => { const k = p + '|' + t, m = cell.get(k), h = hot.has(k); if (!m && !h) return '<td></td>';
